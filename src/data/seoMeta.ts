@@ -10,16 +10,17 @@ export interface RouteSeoMeta {
 }
 
 export const SITE_NAME = 'Ologs Technologies Limited';
-export const OG_IMAGE_PATH = '/og-image.png';
+export const SITE_URL = 'https://ologs-technologies-limited.vercel.app';
+export const OG_IMAGE_PATH = '/og-image.jpg';
 
 export const ROUTE_SEO_META: Record<AppRoute, RouteSeoMeta> = {
   home: {
-    title: 'Ologs Technologies Limited: Technology your business can rely on',
+    title: 'Ologs Technologies Limited | IT partner for businesses',
     description:
-      'Ologs sets up business networks, supplies computers and equipment, builds websites and software, and provides managed IT support for businesses and institutions.',
-    ogTitle: 'Ologs Technologies Limited: Technology your business can rely on',
+      'Networks, computers, software and IT support for businesses and institutions in Nigeria.',
+    ogTitle: 'Ologs Technologies Limited | IT partner for businesses',
     ogDescription:
-      'Networks, hardware and software, web and applications, and managed IT, set up and supported by one team.',
+      'Networks, computers, software and IT support for businesses and institutions in Nigeria.',
     path: '/',
   },
   insights: {
@@ -60,11 +61,10 @@ function escapeHtmlAttr(value: string): string {
     .replace(/>/g, '&gt;');
 }
 
-export function applySeoMetaToHtml(template: string, route: AppRoute, siteOrigin = ''): string {
+export function applySeoMetaToHtml(template: string, route: AppRoute): string {
   const meta = ROUTE_SEO_META[route];
-  const origin = siteOrigin.replace(/\/+$/, '');
-  const canonicalUrl = origin ? `${origin}${meta.path}` : meta.path;
-  const ogImageUrl = origin ? `${origin}${OG_IMAGE_PATH}` : OG_IMAGE_PATH;
+  const canonicalUrl = `${SITE_URL}${meta.path}`;
+  const ogImageUrl = `${SITE_URL}${OG_IMAGE_PATH}`;
 
   const robotsTag = meta.noindex
     ? '<meta name="robots" content="noindex, follow" />'
@@ -85,7 +85,7 @@ export function applySeoMetaToHtml(template: string, route: AppRoute, siteOrigin
     <meta property="og:image" content="${escapeHtmlAttr(ogImageUrl)}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ologs Technologies Limited: Technology your business can rely on" />
+    <meta property="og:image:alt" content="Ologs Technologies Limited homepage hero with its logo, headline, and service orbit" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtmlAttr(meta.ogTitle)}" />
     <meta name="twitter:description" content="${escapeHtmlAttr(meta.ogDescription)}" />

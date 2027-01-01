@@ -311,10 +311,9 @@ async function createApp() {
           renderPage: (route: AppRoute, initialHash?: string) => string;
         };
         const { applySeoMetaToHtml } = (await vite.ssrLoadModule('/src/data/seoMeta.ts')) as {
-          applySeoMetaToHtml: (template: string, route: AppRoute, siteOrigin?: string) => string;
+          applySeoMetaToHtml: (template: string, route: AppRoute) => string;
         };
-        const origin = process.env.APP_URL || `${req.protocol}://${req.get('host') || `localhost:${PORT}`}`;
-        const withSeo = applySeoMetaToHtml(transformed, route, origin);
+        const withSeo = applySeoMetaToHtml(transformed, route);
         const appHtml = renderPage(route);
         const html = withSeo.replace(
           '<div id="root"><!--app-html--></div>',

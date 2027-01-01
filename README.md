@@ -2,7 +2,7 @@
 
 Company website for Ologs Technologies Limited, an IT partner for businesses and institutions in Nigeria.
 
-Live site: https://ologix-technologies-limited.vercel.app
+The canonical site URL is configured as `SITE_URL` in `src/data/seoMeta.ts`.
 
 ## Services shown on the site
 

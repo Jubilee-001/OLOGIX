@@ -2,6 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
+import {SITE_URL} from './src/data/seoMeta.ts';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
@@ -11,6 +12,12 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'site-url-template',
+        transformIndexHtml(html) {
+          return html.replace(/__SITE_URL__/g, SITE_URL);
+        },
+      },
       {
         name: 'stylesheet-before-scripts',
         transformIndexHtml: {

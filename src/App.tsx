@@ -22,7 +22,7 @@ import { LeadershipSection } from './components/LeadershipSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { SERVICE_PILLARS, type ServiceId } from './data/siteData';
-import { ROUTE_SEO_META } from './data/seoMeta';
+import { ROUTE_SEO_META, SITE_URL } from './data/seoMeta';
 import { resolveAppRoute, shouldResetToHomeOnLoad, type AppRoute } from './utils/siteLogic';
 import { scrollToElement } from './utils/scroll';
 
@@ -65,6 +65,19 @@ export default function App({ initialRoute, initialHash = '' }: AppProps) {
     if (ogTitleEl) ogTitleEl.setAttribute('content', meta.ogTitle);
     const ogDescEl = document.querySelector('meta[property="og:description"]');
     if (ogDescEl) ogDescEl.setAttribute('content', meta.ogDescription);
+    const ogUrlEl = document.querySelector('meta[property="og:url"]');
+    if (ogUrlEl) ogUrlEl.setAttribute('content', `${SITE_URL}${meta.path}`);
+    let canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (meta.noindex) {
+      canonicalEl?.remove();
+    } else {
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.rel = 'canonical';
+        document.head.append(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', `${SITE_URL}${meta.path}`);
+    }
   }, [route]);
 
   useEffect(() => {

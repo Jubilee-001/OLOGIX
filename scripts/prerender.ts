@@ -12,7 +12,6 @@ type AppRoute = 'home' | 'insights' | 'privacy' | 'not-found';
 
 async function prerender() {
   const template = fs.readFileSync(templatePath, 'utf-8');
-  const siteOrigin = (process.env.APP_URL || 'https://ologixtechnologies.com').replace(/\/+$/, '');
 
   const vite = await createServer({
     root: rootDir,
@@ -24,12 +23,13 @@ async function prerender() {
     const { renderPage } = (await vite.ssrLoadModule('/src/entry-server.tsx')) as {
       renderPage: (route: AppRoute, initialHash?: string) => string;
     };
-    const { applySeoMetaToHtml } = (await vite.ssrLoadModule('/src/data/seoMeta.ts')) as {
-      applySeoMetaToHtml: (html: string, route: AppRoute, origin?: string) => string;
+    const { applySeoMetaToHtml, SITE_URL } = (await vite.ssrLoadModule('/src/data/seoMeta.ts')) as {
+      applySeoMetaToHtml: (html: string, route: AppRoute) => string;
+      SITE_URL: string;
     };
 
     const renderFullRoute = (route: AppRoute) => {
-      const withSeo = applySeoMetaToHtml(template, route, siteOrigin);
+      const withSeo = applySeoMetaToHtml(template, route);
       const appHtml = renderPage(route);
       return withSeo.replace(
         '<div id="root"><!--app-html--></div>',
@@ -56,6 +56,12 @@ async function prerender() {
 
     // 4. Styled 404 route -> dist/404.html
     fs.writeFileSync(path.resolve(distDir, '404.html'), renderFullRoute('not-found'), 'utf-8');
+
+    for (const filename of ['robots.txt', 'sitemap.xml']) {
+      const outputPath = path.resolve(distDir, filename);
+      const contents = fs.readFileSync(outputPath, 'utf-8');
+      fs.writeFileSync(outputPath, contents.replace(/__SITE_URL__/g, SITE_URL), 'utf-8');
+    }
   } finally {
     await vite.close();
   }
