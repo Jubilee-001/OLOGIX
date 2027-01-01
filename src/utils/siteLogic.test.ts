@@ -10,6 +10,7 @@ import {
   isFormValid,
   isLikelySpam,
   resolveActiveNavSection,
+  resolveActiveNavSectionAtPosition,
   resolveAppRoute,
   shouldResetToHomeOnLoad,
   submitAssessmentInquiry,
@@ -87,7 +88,7 @@ test('resolveAppRoute resolves home, insights, privacy, and 404 routes cleanly',
   assert.equal(resolveAppRoute('/services/missing'), 'not-found');
 });
 
-test('shouldResetToHomeOnLoad resets home reloads and preserves valid deep links, privacy, and 404', () => {
+test('shouldResetToHomeOnLoad resets fresh home navigation and preserves valid deep links, privacy, and 404', () => {
   assert.equal(shouldResetToHomeOnLoad('/', ''), true);
   assert.equal(shouldResetToHomeOnLoad('/', '#services'), true);
   assert.equal(shouldResetToHomeOnLoad('/', '#contact'), true);
@@ -157,9 +158,27 @@ test('resolveActiveNavSection keeps previous nav item active for sections withou
   assert.equal(resolveActiveNavSection('services'), 'services');
   assert.equal(resolveActiveNavSection('industries'), 'industries');
   assert.equal(resolveActiveNavSection('methodology'), 'industries');
-  assert.equal(resolveActiveNavSection('why-ologix'), 'why-ologix');
-  assert.equal(resolveActiveNavSection('leadership'), 'why-ologix');
+  assert.equal(resolveActiveNavSection('why-ologs'), 'why-ologs');
+  assert.equal(resolveActiveNavSection('leadership'), 'why-ologs');
   assert.equal(resolveActiveNavSection('insights'), 'insights');
   assert.equal(resolveActiveNavSection('contact'), 'contact');
   assert.equal(resolveActiveNavSection('unknown-id'), 'home');
+});
+
+test('active nav follows the last section top past the sticky header', () => {
+  const positions = [
+    { id: 'contact', top: 1800 },
+    { id: 'why-ologs', top: 1100 },
+    { id: 'home', top: -80 },
+    { id: 'services', top: 400 },
+    { id: 'insights', top: 1500 },
+    { id: 'industries', top: 800 },
+  ] as const;
+
+  assert.equal(resolveActiveNavSectionAtPosition(positions, 900), 'industries');
+  assert.equal(resolveActiveNavSectionAtPosition(positions, 1200), 'why-ologs');
+  assert.equal(resolveActiveNavSectionAtPosition([{ id: 'why-ologs', top: 60.5 }], 61), 'why-ologs');
+  assert.equal(resolveActiveNavSectionAtPosition(positions, 400), 'services');
+  assert.equal(resolveActiveNavSectionAtPosition(positions, 900, true), 'contact');
+  assert.equal(resolveActiveNavSectionAtPosition([], 80), 'home');
 });

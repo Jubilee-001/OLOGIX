@@ -17,6 +17,13 @@ const SERVICE_ICONS: Record<ServiceId, React.FC<{ className?: string }>> = {
   'managed-technology': ShieldCheck,
 };
 
+const SERVICE_DELAYS = [
+  'ologs-delay-50',
+  'ologs-delay-100',
+  'ologs-delay-150',
+  'ologs-delay-200',
+];
+
 interface ServiceIllustrationProps {
   id: ServiceId;
   visible: boolean;
@@ -28,16 +35,18 @@ const ServiceIllustration: React.FC<ServiceIllustrationProps> = ({
   visible,
   instant,
 }) => {
-  const drawProps = (len: number, delayClass = 'ologix-delay-0') => ({
+  const drawProps = (len: number, delayClass = 'ologs-delay-0') => ({
     'data-visible': visible ? 'true' : 'false',
     'data-instant': instant ? 'true' : undefined,
-    className: `ologix-stroke-draw ${delayClass}`,
+    className: `ologs-stroke-draw ${delayClass}`,
     style: { '--stroke-len': String(len) } as React.CSSProperties,
   });
 
   if (id === 'network-infrastructure') {
     return (
       <svg
+        width="160"
+        height="112"
         viewBox="0 0 160 112"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -45,21 +54,21 @@ const ServiceIllustration: React.FC<ServiceIllustrationProps> = ({
         className="w-full h-auto"
       >
         <g stroke="#8DC1F5" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <line x1="80" y1="56" x2="32" y2="26" {...drawProps(60, 'ologix-delay-0')} />
-          <line x1="80" y1="56" x2="128" y2="24" {...drawProps(62, 'ologix-delay-50')} />
-          <line x1="80" y1="56" x2="136" y2="74" {...drawProps(62, 'ologix-delay-100')} />
-          <line x1="80" y1="56" x2="78" y2="96" {...drawProps(44, 'ologix-delay-100')} />
-          <line x1="80" y1="56" x2="26" y2="78" {...drawProps(62, 'ologix-delay-150')} />
-          <line x1="32" y1="26" x2="128" y2="24" {...drawProps(100, 'ologix-delay-150')} strokeOpacity="0.6" />
-          <line x1="26" y1="78" x2="78" y2="96" {...drawProps(60, 'ologix-delay-200')} strokeOpacity="0.6" />
+          <line x1="80" y1="56" x2="32" y2="26" {...drawProps(60, 'ologs-delay-0')} />
+          <line x1="80" y1="56" x2="128" y2="24" {...drawProps(62, 'ologs-delay-50')} />
+          <line x1="80" y1="56" x2="136" y2="74" {...drawProps(62, 'ologs-delay-100')} />
+          <line x1="80" y1="56" x2="78" y2="96" {...drawProps(44, 'ologs-delay-100')} />
+          <line x1="80" y1="56" x2="26" y2="78" {...drawProps(62, 'ologs-delay-150')} />
+          <line x1="32" y1="26" x2="128" y2="24" {...drawProps(100, 'ologs-delay-150')} strokeOpacity="0.6" />
+          <line x1="26" y1="78" x2="78" y2="96" {...drawProps(60, 'ologs-delay-200')} strokeOpacity="0.6" />
         </g>
         <g stroke="#1F66B5" strokeWidth="1.5" fill="#FFFFFF">
-          <circle cx="32" cy="26" r="7" {...drawProps(46, 'ologix-delay-50')} />
-          <circle cx="128" cy="24" r="7" {...drawProps(46, 'ologix-delay-100')} />
-          <circle cx="136" cy="74" r="6" {...drawProps(40, 'ologix-delay-150')} />
-          <circle cx="78" cy="96" r="6" {...drawProps(40, 'ologix-delay-150')} />
-          <circle cx="26" cy="78" r="6" {...drawProps(40, 'ologix-delay-200')} />
-          <circle cx="80" cy="56" r="11" fill="#EAF3FD" {...drawProps(72, 'ologix-delay-0')} />
+          <circle cx="32" cy="26" r="7" {...drawProps(46, 'ologs-delay-50')} />
+          <circle cx="128" cy="24" r="7" {...drawProps(46, 'ologs-delay-100')} />
+          <circle cx="136" cy="74" r="6" {...drawProps(40, 'ologs-delay-150')} />
+          <circle cx="78" cy="96" r="6" {...drawProps(40, 'ologs-delay-150')} />
+          <circle cx="26" cy="78" r="6" {...drawProps(40, 'ologs-delay-200')} />
+          <circle cx="80" cy="56" r="11" fill="#EAF3FD" {...drawProps(72, 'ologs-delay-0')} />
         </g>
         <circle cx="80" cy="56" r="3.5" fill="#1F66B5" />
       </svg>
@@ -69,6 +78,8 @@ const ServiceIllustration: React.FC<ServiceIllustrationProps> = ({
   if (id === 'hardware-software') {
     return (
       <svg
+        width="160"
+        height="112"
         viewBox="0 0 160 112"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -76,14 +87,14 @@ const ServiceIllustration: React.FC<ServiceIllustrationProps> = ({
         className="w-full h-auto"
       >
         <g stroke="#1F66B5" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="22" y="14" width="116" height="22" rx="5" fill="#EAF3FD" {...drawProps(276, 'ologix-delay-0')} />
-          <rect x="22" y="45" width="116" height="22" rx="5" fill="#FFFFFF" {...drawProps(276, 'ologix-delay-100')} />
-          <rect x="22" y="76" width="116" height="22" rx="5" fill="#FFFFFF" {...drawProps(276, 'ologix-delay-150')} />
+          <rect x="22" y="14" width="116" height="22" rx="5" fill="#EAF3FD" {...drawProps(276, 'ologs-delay-0')} />
+          <rect x="22" y="45" width="116" height="22" rx="5" fill="#FFFFFF" {...drawProps(276, 'ologs-delay-100')} />
+          <rect x="22" y="76" width="116" height="22" rx="5" fill="#FFFFFF" {...drawProps(276, 'ologs-delay-150')} />
         </g>
         <g stroke="#8DC1F5" strokeWidth="1.5" strokeLinecap="round">
-          <line x1="56" y1="25" x2="122" y2="25" {...drawProps(68, 'ologix-delay-50')} />
-          <line x1="56" y1="56" x2="112" y2="56" {...drawProps(58, 'ologix-delay-150')} />
-          <line x1="56" y1="87" x2="104" y2="87" {...drawProps(50, 'ologix-delay-200')} />
+          <line x1="56" y1="25" x2="122" y2="25" {...drawProps(68, 'ologs-delay-50')} />
+          <line x1="56" y1="56" x2="112" y2="56" {...drawProps(58, 'ologs-delay-150')} />
+          <line x1="56" y1="87" x2="104" y2="87" {...drawProps(50, 'ologs-delay-200')} />
         </g>
         <g fill="#1F66B5">
           <circle cx="36" cy="25" r="2.5" />
@@ -100,6 +111,8 @@ const ServiceIllustration: React.FC<ServiceIllustrationProps> = ({
   if (id === 'application-development') {
     return (
       <svg
+        width="160"
+        height="112"
         viewBox="0 0 160 112"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -115,7 +128,7 @@ const ServiceIllustration: React.FC<ServiceIllustrationProps> = ({
           fill="#FFFFFF"
           stroke="#1F66B5"
           strokeWidth="1.5"
-          {...drawProps(416, 'ologix-delay-0')}
+          {...drawProps(416, 'ologs-delay-0')}
         />
         <line
           x1="18"
@@ -124,7 +137,7 @@ const ServiceIllustration: React.FC<ServiceIllustrationProps> = ({
           y2="34"
           stroke="#1F66B5"
           strokeWidth="1.5"
-          {...drawProps(126, 'ologix-delay-50')}
+          {...drawProps(126, 'ologs-delay-50')}
         />
         <g fill="#8DC1F5">
           <circle cx="31" cy="24" r="2.5" fill="#1F66B5" />
@@ -138,12 +151,12 @@ const ServiceIllustration: React.FC<ServiceIllustrationProps> = ({
           y2="98"
           stroke="#8DC1F5"
           strokeWidth="1.5"
-          {...drawProps(66, 'ologix-delay-100')}
+          {...drawProps(66, 'ologs-delay-100')}
         />
         <g stroke="#8DC1F5" strokeWidth="1.5" strokeLinecap="round">
-          <line x1="28" y1="48" x2="44" y2="48" {...drawProps(18, 'ologix-delay-100')} />
-          <line x1="28" y1="60" x2="44" y2="60" {...drawProps(18, 'ologix-delay-150')} />
-          <line x1="28" y1="72" x2="40" y2="72" {...drawProps(14, 'ologix-delay-150')} />
+          <line x1="28" y1="48" x2="44" y2="48" {...drawProps(18, 'ologs-delay-100')} />
+          <line x1="28" y1="60" x2="44" y2="60" {...drawProps(18, 'ologs-delay-150')} />
+          <line x1="28" y1="72" x2="40" y2="72" {...drawProps(14, 'ologs-delay-150')} />
         </g>
         <rect
           x="66"
@@ -154,16 +167,16 @@ const ServiceIllustration: React.FC<ServiceIllustrationProps> = ({
           fill="#EAF3FD"
           stroke="#8DC1F5"
           strokeWidth="1.25"
-          {...drawProps(176, 'ologix-delay-150')}
+          {...drawProps(176, 'ologs-delay-150')}
         />
         <g stroke="#1F66B5" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M88 53 L82 58 L88 63" {...drawProps(18, 'ologix-delay-150')} />
-          <path d="M108 53 L114 58 L108 63" {...drawProps(18, 'ologix-delay-150')} />
-          <line x1="100" y1="51" x2="96" y2="65" {...drawProps(16, 'ologix-delay-200')} />
+          <path d="M88 53 L82 58 L88 63" {...drawProps(18, 'ologs-delay-150')} />
+          <path d="M108 53 L114 58 L108 63" {...drawProps(18, 'ologs-delay-150')} />
+          <line x1="100" y1="51" x2="96" y2="65" {...drawProps(16, 'ologs-delay-200')} />
         </g>
         <g stroke="#8DC1F5" strokeWidth="1.5" strokeLinecap="round">
-          <line x1="66" y1="81" x2="128" y2="81" {...drawProps(64, 'ologix-delay-200')} />
-          <line x1="66" y1="89" x2="108" y2="89" {...drawProps(44, 'ologix-delay-200')} />
+          <line x1="66" y1="81" x2="128" y2="81" {...drawProps(64, 'ologs-delay-200')} />
+          <line x1="66" y1="89" x2="108" y2="89" {...drawProps(44, 'ologs-delay-200')} />
         </g>
       </svg>
     );
@@ -171,6 +184,8 @@ const ServiceIllustration: React.FC<ServiceIllustrationProps> = ({
 
   return (
     <svg
+      width="160"
+      height="112"
       viewBox="0 0 160 112"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -183,7 +198,7 @@ const ServiceIllustration: React.FC<ServiceIllustrationProps> = ({
         stroke="#1F66B5"
         strokeWidth="1.5"
         strokeLinejoin="round"
-        {...drawProps(272, 'ologix-delay-0')}
+        {...drawProps(272, 'ologs-delay-0')}
       />
       <path
         d="M80 20 L110 31 V53 C110 70 97 83 80 90 C63 83 50 70 50 53 V31 L80 20 Z"
@@ -191,7 +206,7 @@ const ServiceIllustration: React.FC<ServiceIllustrationProps> = ({
         stroke="#8DC1F5"
         strokeWidth="1.25"
         strokeLinejoin="round"
-        {...drawProps(220, 'ologix-delay-100')}
+        {...drawProps(220, 'ologs-delay-100')}
       />
       <path
         d="M54 57 H67 L73 45 L80 68 L87 51 L92 57 H106"
@@ -199,7 +214,7 @@ const ServiceIllustration: React.FC<ServiceIllustrationProps> = ({
         strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
-        {...drawProps(94, 'ologix-delay-150')}
+        {...drawProps(94, 'ologs-delay-150')}
       />
     </svg>
   );
@@ -209,12 +224,14 @@ interface ServicePanelProps {
   service: ServicePillar;
   isExpanded: boolean;
   onToggle: (id: ServiceId) => void;
+  delayClass: string;
 }
 
 const ServicePanel: React.FC<ServicePanelProps> = ({
   service,
   isExpanded,
   onToggle,
+  delayClass,
 }) => {
   const Icon = SERVICE_ICONS[service.id];
   const { ref: panelRef, visible, instant } = useRevealOnce<HTMLElement>();
@@ -226,7 +243,7 @@ const ServicePanel: React.FC<ServicePanelProps> = ({
       data-service-id={service.id}
       data-visible={visible ? 'true' : 'false'}
       data-instant={instant ? 'true' : undefined}
-      className={`ologix-reveal scroll-mt-[72px] md:scroll-mt-24 rounded-[12px] bg-[var(--color-white)] border overflow-hidden transition-colors min-w-0 ${
+      className={`ologs-reveal ologs-reveal-card ologs-service-panel ${delayClass} scroll-mt-[72px] md:scroll-mt-24 rounded-[12px] bg-[var(--color-white)] border overflow-hidden transition-colors min-w-0 ${
         isExpanded ? 'border-[var(--color-blue)]/50' : 'border-[var(--color-line)] hover:border-[var(--color-blue)]/40'
       }`}
     >
@@ -447,7 +464,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ expandSignal }
         >
           <defs>
             <pattern
-              id="ologix-iso-grid"
+              id="ologs-iso-grid"
               width="69.28"
               height="40"
               patternUnits="userSpaceOnUse"
@@ -461,34 +478,35 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ expandSignal }
               />
             </pattern>
           </defs>
-          <rect width="100%" height="100%" fill="url(#ologix-iso-grid)" />
+          <rect width="100%" height="100%" fill="url(#ologs-iso-grid)" />
         </svg>
       </div>
 
       <div className="relative mx-auto max-w-[1280px] px-5 md:px-6 lg:px-10 py-[56px] md:py-24 lg:py-[112px]">
         {/* Section header */}
-        <Reveal className="flex flex-col gap-3 md:gap-4 mb-8 md:mb-12 max-w-2xl">
+        <Reveal sequence className="flex flex-col gap-3 md:gap-4 mb-8 md:mb-12 max-w-2xl">
           <div>
-            <p className="text-[13px] md:text-[14px] font-semibold tracking-[0.11em] text-[var(--color-blue)] uppercase">
+            <p data-reveal-step="label" className="text-[13px] md:text-[14px] font-semibold tracking-[0.11em] text-[var(--color-blue)] uppercase">
               Core Services
             </p>
-            <h2 className="mt-3 font-display text-[28px] md:text-[clamp(30px,3vw,44px)] font-bold leading-[1.14] tracking-[-0.02em] text-[var(--color-navy)]">
+            <h2 data-reveal-step="heading" className="mt-3 font-display text-[28px] md:text-[clamp(30px,3vw,44px)] font-bold leading-[1.14] tracking-[-0.02em] text-[var(--color-navy)]">
               Four services. One team.
             </h2>
           </div>
-          <p className="text-[16px] md:text-[17px] leading-[1.65] tracking-[0.002em] text-[var(--color-body)] max-w-[60ch]">
+          <p data-reveal-step="text" className="text-[16px] md:text-[17px] leading-[1.65] tracking-[0.002em] text-[var(--color-body)] max-w-[60ch]">
             One team handles all four services, keeps clear written records, and takes responsibility for the finished work.
           </p>
         </Reveal>
 
         {/* Full-width collapsible rows: all closed by default on desktop and mobile */}
         <div className="flex flex-col gap-3.5 md:gap-4 min-w-0">
-          {SERVICE_PILLARS.map((service) => (
+          {SERVICE_PILLARS.map((service, idx) => (
             <ServicePanel
               key={service.id}
               service={service}
               isExpanded={openId === service.id}
               onToggle={handleToggle}
+              delayClass={SERVICE_DELAYS[idx] ?? 'ologs-delay-200'}
             />
           ))}
         </div>

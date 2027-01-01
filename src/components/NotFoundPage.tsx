@@ -25,6 +25,8 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
   return (
     <section className="relative overflow-hidden bg-[var(--color-mist)] border-b border-[var(--color-line)]">
       <svg
+        width="420"
+        height="260"
         aria-hidden="true"
         viewBox="0 0 420 260"
         fill="none"
@@ -62,15 +64,15 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
             <a
               href="/"
               onClick={(e) => handleLink(e, '#home')}
-              className="ologix-btn ologix-btn-primary w-full sm:w-auto"
+              className="ologs-btn ologs-btn-primary w-full sm:w-auto"
             >
               <span>Back to home</span>
-              <ArrowRight className="ologix-btn-arrow" aria-hidden="true" />
+              <ArrowRight className="ologs-btn-arrow" aria-hidden="true" />
             </a>
             <button
               type="button"
               onClick={onRequestAssessment}
-              className="ologix-btn ologix-btn-secondary w-full sm:w-auto"
+              className="ologs-btn ologs-btn-secondary w-full sm:w-auto"
             >
               <span>Get an assessment</span>
             </button>

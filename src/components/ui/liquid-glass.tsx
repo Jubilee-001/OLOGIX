@@ -18,7 +18,7 @@ export type LiquidGlassProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 /**
- * Lightweight frosted glass container for OLOGIX's light enterprise palette.
+ * Lightweight frosted glass container for OLOGS's light enterprise palette.
  */
 export function LiquidGlass({
   children,

@@ -3,7 +3,7 @@ import { INDUSTRIES } from '../data/siteData';
 import { Reveal, useRevealOnce } from './Reveal';
 import { Pause, Play } from './Icons';
 
-const CARD_DELAYS = ['ologix-delay-50', 'ologix-delay-100', 'ologix-delay-150', 'ologix-delay-200'];
+const CARD_DELAYS = ['ologs-delay-50', 'ologs-delay-100', 'ologs-delay-150', 'ologs-delay-200'];
 const AUTO_ADVANCE_MS = 6000;
 const MANUAL_RESUME_DELAY_MS = 8000;
 const SLIDE_DURATION_MS = 400;
@@ -146,7 +146,7 @@ const SectorCornerPattern: React.FC<{ id: string }> = ({ id }) => {
   switch (id) {
     case 'financial-services':
       return (
-        <svg viewBox="0 0 88 88" fill="none" className={baseClass} aria-hidden="true">
+        <svg width="88" height="88" viewBox="0 0 88 88" fill="none" className={baseClass} aria-hidden="true">
           <path d="M28 0V20H48V40H68V60H88" stroke="#8DC1F5" strokeWidth="1.25" strokeOpacity="0.65" />
           <path d="M48 0V20H68V40H88" stroke="#1F66B5" strokeWidth="1.25" strokeOpacity="0.32" />
           <path d="M68 0V20H88" stroke="#1F66B5" strokeWidth="1.25" strokeOpacity="0.22" />
@@ -159,7 +159,7 @@ const SectorCornerPattern: React.FC<{ id: string }> = ({ id }) => {
       );
     case 'manufacturing-logistics':
       return (
-        <svg viewBox="0 0 88 88" fill="none" className={baseClass} aria-hidden="true">
+        <svg width="88" height="88" viewBox="0 0 88 88" fill="none" className={baseClass} aria-hidden="true">
           <path d="M24 0L44 20H88" stroke="#8DC1F5" strokeWidth="1.25" strokeOpacity="0.6" />
           <path d="M42 0L60 18L48 30L66 48H88" stroke="#1F66B5" strokeWidth="1.25" strokeOpacity="0.3" />
           <path d="M60 0L88 28" stroke="#1F66B5" strokeWidth="1.25" strokeOpacity="0.24" />
@@ -171,7 +171,7 @@ const SectorCornerPattern: React.FC<{ id: string }> = ({ id }) => {
       );
     case 'healthcare-education':
       return (
-        <svg viewBox="0 0 88 88" fill="none" className={baseClass} aria-hidden="true">
+        <svg width="88" height="88" viewBox="0 0 88 88" fill="none" className={baseClass} aria-hidden="true">
           <path d="M88 24A24 24 0 0 1 64 0" stroke="#1F66B5" strokeWidth="1.25" strokeOpacity="0.28" />
           <path d="M88 42A42 42 0 0 1 46 0" stroke="#8DC1F5" strokeWidth="1.25" strokeOpacity="0.6" />
           <path d="M88 60A60 60 0 0 1 28 0" stroke="#1F66B5" strokeWidth="1" strokeOpacity="0.18" />
@@ -179,7 +179,7 @@ const SectorCornerPattern: React.FC<{ id: string }> = ({ id }) => {
       );
     default:
       return (
-        <svg viewBox="0 0 88 88" fill="none" className={baseClass} aria-hidden="true">
+        <svg width="88" height="88" viewBox="0 0 88 88" fill="none" className={baseClass} aria-hidden="true">
           <rect x="40" y="0" width="24" height="20" stroke="#8DC1F5" strokeWidth="1" strokeOpacity="0.55" />
           <rect x="64" y="0" width="24" height="20" fill="#1F66B5" fillOpacity="0.04" stroke="#1F66B5" strokeWidth="1.1" strokeOpacity="0.28" />
           <rect x="52" y="20" width="18" height="20" stroke="#1F66B5" strokeWidth="1.1" strokeOpacity="0.24" />
@@ -587,11 +587,11 @@ export const IndustriesSection: React.FC = () => {
   return (
     <section id="industries" className="overflow-x-clip bg-[var(--color-white)] border-b border-[var(--color-line)]">
       <div className="mx-auto max-w-[1280px] px-5 md:px-6 lg:px-10 py-[56px] md:py-24 lg:py-[112px]">
-        <Reveal className="max-w-2xl mb-8 md:mb-12">
-          <p className="text-[13px] md:text-[14px] font-semibold tracking-[0.11em] text-[var(--color-blue)] uppercase">
+        <Reveal sequence className="max-w-2xl mb-8 md:mb-12">
+          <p data-reveal-step="label" className="text-[13px] md:text-[14px] font-semibold tracking-[0.11em] text-[var(--color-blue)] uppercase">
             Industries
           </p>
-          <h2 className="mt-3 font-display text-[28px] md:text-[clamp(30px,3vw,44px)] font-bold leading-[1.14] tracking-[-0.02em] text-[var(--color-navy)]">
+          <h2 data-reveal-step="heading" className="mt-3 font-display text-[28px] md:text-[clamp(30px,3vw,44px)] font-bold leading-[1.14] tracking-[-0.02em] text-[var(--color-navy)]">
             Who we work with
           </h2>
         </Reveal>
@@ -599,7 +599,10 @@ export const IndustriesSection: React.FC = () => {
         <div className="-mx-5 md:contents">
           <div
             ref={gridRef}
-            className="ologix-industries-grid"
+            data-visible={gridVisible ? 'true' : 'false'}
+            data-instant={gridInstant ? 'true' : undefined}
+            data-motion-carousel="true"
+            className="ologs-industries-grid"
             role="region"
             aria-label="Industries served"
           >
@@ -608,7 +611,7 @@ export const IndustriesSection: React.FC = () => {
                 key={industry.id}
                 data-visible={gridVisible ? 'true' : 'false'}
                 data-instant={gridInstant ? 'true' : undefined}
-                className={`ologix-reveal ologix-industries-item ${CARD_DELAYS[idx] ?? 'ologix-delay-200'}`}
+                className={`ologs-reveal ologs-industries-item ${CARD_DELAYS[idx] ?? 'ologs-delay-200'}`}
               >
                 <article
                   tabIndex={0}
@@ -616,7 +619,7 @@ export const IndustriesSection: React.FC = () => {
                   data-leaving={leavingSlide === idx ? 'true' : 'false'}
                   data-border-mode={borderMode}
                   data-border-paused={isBorderPaused ? 'true' : 'false'}
-                  className="group ologix-industries-card relative flex flex-col h-full rounded-[12px] bg-[var(--color-white)] border border-[var(--color-line)] p-5 md:p-6 transition-[transform,border-color] duration-200 ease-out focus-visible:-translate-y-1 focus-visible:border-[var(--color-blue)] motion-reduce:transition-none motion-reduce:focus-visible:translate-y-0 min-w-0"
+                  className="group ologs-industries-card relative flex flex-col h-full rounded-[12px] bg-[var(--color-white)] border border-[var(--color-line)] p-5 md:p-6 transition-[transform,border-color] duration-200 ease-out focus-visible:-translate-y-1 focus-visible:border-[var(--color-blue)] motion-reduce:transition-none motion-reduce:focus-visible:translate-y-0 min-w-0"
                 >
                   <div
                     className="pointer-events-none absolute inset-0 overflow-hidden rounded-[11px]"
@@ -668,7 +671,7 @@ export const IndustriesSection: React.FC = () => {
                       ) : (
                         <span
                           key={`${activeSlide}-${timerCycle}`}
-                          className="ologix-dot-progress-fill absolute inset-0 rounded-full bg-[var(--color-blue)]"
+                          className="ologs-dot-progress-fill absolute inset-0 rounded-full bg-[var(--color-blue)]"
                           style={{ animationPlayState: shouldTick ? 'running' : 'paused' }}
                         />
                       )}

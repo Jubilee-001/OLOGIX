@@ -1,6 +1,5 @@
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.tsx';
-import './index.css';
 
 // Prevent failed script/image/prefetch errors from replacing pre-rendered content with an error screen
 window.addEventListener('error', (event) => {

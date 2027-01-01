@@ -298,7 +298,7 @@ export const INSIGHTS: InsightItem[] = [
     title: 'Designing Practical Network Segmentation for Growing Multi-Site Enterprises',
     excerpt:
       'Why clear VLAN boundaries, dual-carrier failover, and disciplined cabling documentation outperform overly complex security overlays.',
-    author: 'Ologix Infrastructure Practice',
+    author: 'Ologs Infrastructure Practice',
     authorRole: 'Enterprise Networking Team',
     keyTakeaways: [
       'Separate corporate traffic, guest devices, voice systems, and operational hardware at the switching layer before adding policy rules.',
@@ -308,7 +308,7 @@ export const INSIGHTS: InsightItem[] = [
     body: [
       'Most growing organizations experience infrastructure friction not because they purchased weak hardware, but because their networks expanded organically without an overarching structural plan. Adding a new floor, branch, or software platform onto a flat local network quietly multiplies blast radius during faults.',
       'Practical enterprise segmentation begins with clarity: grouping devices by operational role rather than physical location. When point-of-sale terminals, administrative workstations, VoIP handsets, and guest laptops share the same broadcast domain, a single misconfigured device or broadcast storm can interrupt essential business operations.',
-      'Equally important is physical and logical documentation. At Ologix, every network deployment concludes with labeled patch schedules, versioned topology diagrams, and tested failover playbooks. When your internal team or managed partner can isolate an issue in minutes instead of hours, resilience stops being an abstract promise and becomes everyday operational certainty.',
+      'Equally important is physical and logical documentation. At Ologs, every network deployment concludes with labeled patch schedules, versioned topology diagrams, and tested failover playbooks. When your internal team or managed partner can isolate an issue in minutes instead of hours, resilience stops being an abstract promise and becomes everyday operational certainty.',
     ],
   },
   {
@@ -320,7 +320,7 @@ export const INSIGHTS: InsightItem[] = [
     title: 'Closing the Gap Between Hardware Procurement and Software Roadmaps',
     excerpt:
       'A structured framework for sizing server capacity, endpoint fleets, and licensing agreements so capital expenditure delivers multi-year value.',
-    author: 'Ologix Advisory Desk',
+    author: 'Ologs Advisory Desk',
     authorRole: 'Systems Architecture Team',
     keyTakeaways: [
       'Audit software workload growth over a 36-to-60-month horizon before approving server or cloud commitments.',
@@ -342,7 +342,7 @@ export const INSIGHTS: InsightItem[] = [
     title: 'What Separates an Internal Prototype from a Production-Ready Enterprise Application',
     excerpt:
       'Operational discipline (role governance, automated deployments, observability, and operator handover) determines whether custom software lasts.',
-    author: 'Ologix Software Engineering',
+    author: 'Ologs Software Engineering',
     authorRole: 'Application Delivery Team',
     keyTakeaways: [
       'Design authentication, audit trails, and role-based permissions into the data model from week one.',
@@ -352,13 +352,13 @@ export const INSIGHTS: InsightItem[] = [
     body: [
       'Custom web applications often demonstrate well in staging yet stumble in daily enterprise use. The gap rarely sits in visual polish; it emerges in missing backup procedures, unclear exception handling, undocumented integrations, and manual deployment habits.',
       'Production readiness requires thinking from day two backward. How does an administrator reset access safely? What happens when an upstream ERP API times out? Can a patch be rolled back cleanly in under five minutes if an unexpected edge case appears?',
-      'By pairing clean application code with structured deployment pipelines, automated health checks, and clear operational documentation, Ologix ensures every software engagement remains maintainable long after launch day.',
+      'By pairing clean application code with structured deployment pipelines, automated health checks, and clear operational documentation, Ologs ensures every software engagement remains maintainable long after launch day.',
     ],
   },
 ];
 
 export const COMPANY_CONTACT = {
-  legalName: 'Ologix Technologies Limited',
+  legalName: 'Ologs Technologies Limited',
   email: 'enquiries@ologixtechnologies.com',
   phone: '+234 (0) 1 453 8920',
   addressLine1: '14B Adeola Odeku Street, Victoria Island',
@@ -375,22 +375,22 @@ export const LEADERSHIP_TEAM: LeaderProfile[] = [
     id: 'oladimeji-oduyebo',
     name: 'Mr. Oladimeji Oduyebo',
     role: 'Co-Founder',
-    bio: 'Co-leading Ologix’s strategic vision, enterprise client partnerships, and operational delivery, focused on building dependable technology foundations that scale with business growth.',
-    photoSrc: '/assets/images/leader-oladimeji.webp',
-    photoAlt: 'Portrait of Mr. Oladimeji Oduyebo, Co-Founder of Ologix Technologies Limited',
-    photoWidth: 400,
-    photoHeight: 568,
-    photoClassName: 'object-[50%_0%] scale-[1.06] origin-[50%_18%]',
+    bio: 'Co-leading Ologs’s strategic vision, enterprise client partnerships, and operational delivery, focused on building dependable technology foundations that scale with business growth.',
+    photoSrc: '/assets/images/leader-oladimeji.jpg',
+    photoAlt: 'Portrait of Mr. Oladimeji Oduyebo, Co-Founder of Ologs Technologies Limited',
+    photoWidth: 768,
+    photoHeight: 953,
+    photoClassName: 'object-[50%_100%]',
   },
   {
     id: 'ogechukwu-chukwunedum',
     name: 'Chukwunedum Ogechukwu',
     role: 'Co-Founder',
     bio: 'Driving engineering excellence, operational execution, and structured technology delivery across infrastructure, software, and managed IT engagements.',
-    photoSrc: '/assets/images/leader-ogechukwu.webp',
-    photoAlt: 'Portrait of Chukwunedum Ogechukwu, Co-Founder of Ologix Technologies Limited',
-    photoWidth: 440,
-    photoHeight: 586,
-    photoClassName: 'object-[50%_100%] scale-[1.14] origin-[50%_100%]',
+    photoSrc: '/assets/images/leader-ogechukwu.jpg',
+    photoAlt: 'Portrait of Chukwunedum Ogechukwu, Co-Founder of Ologs Technologies Limited',
+    photoWidth: 768,
+    photoHeight: 953,
+    photoClassName: 'object-[50%_100%]',
   },
 ];

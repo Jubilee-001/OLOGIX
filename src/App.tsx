@@ -11,7 +11,7 @@ import { Hero } from './components/Hero';
 import { TechStrip } from './components/TechStrip';
 import { ProblemsSection } from './components/ProblemsSection';
 import { ServicesSection } from './components/ServicesSection';
-import { WhyOlogix } from './components/WhyOlogix';
+import { WhyOlogs } from './components/WhyOlogs';
 import { IndustriesSection } from './components/IndustriesSection';
 import { MethodologySection } from './components/MethodologySection';
 import { InsightsSection } from './components/InsightsSection';
@@ -68,22 +68,19 @@ export default function App({ initialRoute, initialHash = '' }: AppProps) {
   }, [route]);
 
   useEffect(() => {
-    if ('scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual';
-    }
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'auto';
 
-    if (shouldResetToHomeOnLoad(window.location.pathname, window.location.hash)) {
+    const navigationEntry = performance.getEntriesByType('navigation')[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    const isReload = navigationEntry?.type === 'reload';
+
+    if (!isReload && shouldResetToHomeOnLoad(window.location.pathname, window.location.hash)) {
       if (window.location.hash && !initialRoute) {
         window.history.replaceState(null, '', window.location.pathname + window.location.search);
       }
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     }
-
-    const handlePageShow = (event: PageTransitionEvent) => {
-      if (event.persisted && shouldResetToHomeOnLoad(window.location.pathname, window.location.hash)) {
-        window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
-      }
-    };
 
     const handlePopState = () => {
       const nextRoute = resolveAppRoute(window.location.pathname);
@@ -103,10 +100,8 @@ export default function App({ initialRoute, initialHash = '' }: AppProps) {
       }
     };
 
-    window.addEventListener('pageshow', handlePageShow);
     window.addEventListener('popstate', handlePopState);
     return () => {
-      window.removeEventListener('pageshow', handlePageShow);
       window.removeEventListener('popstate', handlePopState);
     };
   }, [initialRoute]);
@@ -263,7 +258,7 @@ export default function App({ initialRoute, initialHash = '' }: AppProps) {
               <MethodologySection />
             </ErrorBoundary>
             <ErrorBoundary>
-              <WhyOlogix />
+              <WhyOlogs />
             </ErrorBoundary>
             <ErrorBoundary>
               <LeadershipSection />

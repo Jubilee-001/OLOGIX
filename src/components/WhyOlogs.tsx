@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { WHY_HIGHLIGHTS } from '../data/siteData';
 import { Reveal, useRevealOnce } from './Reveal';
 
-const CARD_DELAYS = ['ologix-delay-50', 'ologix-delay-100', 'ologix-delay-150', 'ologix-delay-200'];
+const CARD_DELAYS = ['ologs-delay-50', 'ologs-delay-100', 'ologs-delay-150', 'ologs-delay-200'];
 
 interface CountUpMetricProps {
   value: string;
@@ -75,13 +75,13 @@ const CountUpMetric: React.FC<CountUpMetricProps> = ({ value, active, instant })
   );
 };
 
-export const WhyOlogix: React.FC = () => {
+export const WhyOlogs: React.FC = () => {
   const { ref: gridRef, visible: gridVisible, instant: gridInstant } =
     useRevealOnce<HTMLDivElement>();
 
   return (
     <section
-      id="why-ologix"
+      id="why-ologs"
       className="relative overflow-x-clip bg-[var(--color-navy)] border-b border-[#2C4A75]"
     >
       {/* Faint edge circuit traces framing the dark navy section */}
@@ -90,6 +90,8 @@ export const WhyOlogix: React.FC = () => {
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
         <svg
+          width="1440"
+          height="720"
           className="h-full w-full"
           viewBox="0 0 1440 720"
           preserveAspectRatio="xMidYMid slice"
@@ -127,14 +129,14 @@ export const WhyOlogix: React.FC = () => {
       <div className="relative mx-auto max-w-[1280px] px-5 md:px-6 lg:px-10 py-[56px] md:py-24 lg:py-[112px]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-14 items-start">
           {/* Left intro — sticky on desktop */}
-          <Reveal className="lg:col-span-4 lg:sticky lg:top-28 self-start min-w-0">
-            <p className="text-[13px] md:text-[14px] font-semibold tracking-[0.11em] text-[var(--color-sky)] uppercase">
-              Why Ologix
+          <Reveal sequence className="lg:col-span-4 lg:sticky lg:top-28 self-start min-w-0">
+            <p data-reveal-step="label" className="text-[13px] md:text-[14px] font-semibold tracking-[0.11em] text-[var(--color-sky)] uppercase">
+              Why Ologs
             </p>
-            <h2 className="mt-3 font-display text-[28px] md:text-[clamp(30px,3vw,44px)] font-bold leading-[1.14] tracking-[-0.02em] text-[var(--color-white)]">
+            <h2 data-reveal-step="heading" className="mt-3 font-display text-[28px] md:text-[clamp(30px,3vw,44px)] font-bold leading-[1.14] tracking-[-0.02em] text-[var(--color-white)]">
               Built to stay reliable, run with clarity.
             </h2>
-            <p className="mt-4 text-[16px] md:text-[17px] leading-[1.65] tracking-[0.002em] text-[#C5D5EA] max-w-[60ch]">
+            <p data-reveal-step="text" className="mt-4 text-[16px] md:text-[17px] leading-[1.65] tracking-[0.002em] text-[#C5D5EA] max-w-[60ch]">
               The true test of a technology partner comes long after launch day. Every project is built around clear ownership, written records and dependable uptime.
             </p>
           </Reveal>
@@ -149,7 +151,7 @@ export const WhyOlogix: React.FC = () => {
                 key={item.index}
                 data-visible={gridVisible ? 'true' : 'false'}
                 data-instant={gridInstant ? 'true' : undefined}
-                className={`ologix-reveal ${CARD_DELAYS[idx] ?? 'ologix-delay-200'} p-5 md:p-[40px] border-b border-[#2C4A75] min-w-0 ${
+                className={`ologs-reveal ${CARD_DELAYS[idx] ?? 'ologs-delay-200'} p-5 md:p-[40px] border-b border-[#2C4A75] min-w-0 ${
                   idx % 2 === 0 ? 'sm:border-r sm:border-r-[#2C4A75]' : ''
                 }`}
               >

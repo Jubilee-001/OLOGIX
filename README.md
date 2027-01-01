@@ -1,6 +1,6 @@
-# Ologix Technologies Limited
+# Ologs Technologies Limited
 
-Company website for Ologix Technologies Limited, an IT partner for businesses and institutions in Nigeria.
+Company website for Ologs Technologies Limited, an IT partner for businesses and institutions in Nigeria.
 
 Live site: https://ologix-technologies-limited.vercel.app
 
@@ -14,11 +14,11 @@ Live site: https://ologix-technologies-limited.vercel.app
 ## Main sections
 
 - Home: hero, service orbit and technology names
-- Common IT problems and how Ologix solves them
+- Common IT problems and how Ologs solves them
 - Services
 - Who we work with
 - How we work
-- Why Ologix
+- Why Ologs
 - Leadership
 - Insights
 - Assessment request form

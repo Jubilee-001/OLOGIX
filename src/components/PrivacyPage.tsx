@@ -109,15 +109,15 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({
               <button
                 type="button"
                 onClick={onRequestAssessment}
-                className="ologix-btn ologix-btn-primary w-full sm:w-auto"
+                className="ologs-btn ologs-btn-primary w-full sm:w-auto"
               >
                 <span>Get an assessment</span>
-                <ArrowRight className="ologix-btn-arrow" aria-hidden="true" />
+                <ArrowRight className="ologs-btn-arrow" aria-hidden="true" />
               </button>
               <a
                 href="/#home"
                 onClick={(e) => handleHomeClick(e, '#home')}
-                className="ologix-btn ologix-btn-secondary w-full sm:w-auto"
+                className="ologs-btn ologs-btn-secondary w-full sm:w-auto"
               >
                 <span>Back to home</span>
               </a>

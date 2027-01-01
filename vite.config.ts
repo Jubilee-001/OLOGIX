@@ -5,10 +5,45 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  const rootDir = import.meta.dirname;
+
   return {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'stylesheet-before-scripts',
+        transformIndexHtml: {
+          order: 'post',
+          handler(html) {
+            const headMatch = html.match(/<head\b[^>]*>[\s\S]*?<\/head>/i);
+            if (!headMatch || headMatch.index === undefined) return html;
+
+            const head = headMatch[0];
+            const stylesheetTags = head.match(/<link\b[^>]*\brel=["']stylesheet["'][^>]*\/?>/gi);
+            if (!stylesheetTags?.length) return html;
+
+            let reorderedHead = head;
+            for (const tag of stylesheetTags) {
+              reorderedHead = reorderedHead.replace(tag, '');
+            }
+
+            const firstScript = reorderedHead.search(/<script\b/i);
+            const insertionIndex =
+              firstScript >= 0 ? firstScript : reorderedHead.toLowerCase().lastIndexOf('</head>');
+            reorderedHead =
+              reorderedHead.slice(0, insertionIndex) +
+              `${stylesheetTags.join('\n')}\n` +
+              reorderedHead.slice(insertionIndex);
+
+            return (
+              html.slice(0, headMatch.index) +
+              reorderedHead +
+              html.slice(headMatch.index + head.length)
+            );
+          },
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
@@ -19,8 +54,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(rootDir, 'dist');
+          const srcAssets = path.resolve(rootDir, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -36,7 +71,7 @@ export default defineConfig(() => {
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(rootDir, '.'),
       },
     },
     server: {

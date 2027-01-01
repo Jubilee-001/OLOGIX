@@ -9,44 +9,44 @@ export interface RouteSeoMeta {
   noindex?: boolean;
 }
 
-export const SITE_NAME = 'Ologix Technologies Limited';
+export const SITE_NAME = 'Ologs Technologies Limited';
 export const OG_IMAGE_PATH = '/og-image.png';
 
 export const ROUTE_SEO_META: Record<AppRoute, RouteSeoMeta> = {
   home: {
-    title: 'Ologix Technologies Limited: Technology your business can rely on',
+    title: 'Ologs Technologies Limited: Technology your business can rely on',
     description:
-      'Ologix sets up business networks, supplies computers and equipment, builds websites and software, and provides managed IT support for businesses and institutions.',
-    ogTitle: 'Ologix Technologies Limited: Technology your business can rely on',
+      'Ologs sets up business networks, supplies computers and equipment, builds websites and software, and provides managed IT support for businesses and institutions.',
+    ogTitle: 'Ologs Technologies Limited: Technology your business can rely on',
     ogDescription:
       'Networks, hardware and software, web and applications, and managed IT, set up and supported by one team.',
     path: '/',
   },
   insights: {
-    title: 'Insights and briefs | Ologix Technologies Limited',
+    title: 'Insights and briefs | Ologs Technologies Limited',
     description:
-      'Short, practical guides on reliable networks, hardware and software planning, and launching business apps from the Ologix team.',
-    ogTitle: 'Insights and briefs | Ologix Technologies Limited',
+      'Short, practical guides on reliable networks, hardware and software planning, and launching business apps from the Ologs team.',
+    ogTitle: 'Insights and briefs | Ologs Technologies Limited',
     ogDescription:
       'Practical notes on networks, hardware and software planning, and launching business applications.',
     path: '/insights',
   },
   privacy: {
-    title: 'Privacy notice (draft) | Ologix Technologies Limited',
+    title: 'Privacy notice (draft) | Ologs Technologies Limited',
     description:
-      'Draft privacy notice explaining what the Ologix assessment form collects, how your details are used, and how to contact enquiries@ologixtechnologies.com.',
-    ogTitle: 'Privacy notice | Ologix Technologies Limited',
+      'Draft privacy notice explaining what the Ologs assessment form collects, how your details are used, and how to contact enquiries@ologixtechnologies.com.',
+    ogTitle: 'Privacy notice | Ologs Technologies Limited',
     ogDescription:
-      'How Ologix Technologies Limited collects, uses and looks after details sent through the assessment form.',
+      'How Ologs Technologies Limited collects, uses and looks after details sent through the assessment form.',
     path: '/privacy',
   },
   'not-found': {
-    title: 'Page not found | Ologix Technologies Limited',
+    title: 'Page not found | Ologs Technologies Limited',
     description:
-      'This page could not be found. Return to the Ologix Technologies Limited home page to explore our services, insights, or request an assessment.',
-    ogTitle: 'Page not found | Ologix Technologies Limited',
+      'This page could not be found. Return to the Ologs Technologies Limited home page to explore our services, insights, or request an assessment.',
+    ogTitle: 'Page not found | Ologs Technologies Limited',
     ogDescription:
-      'Return to the Ologix Technologies Limited home page to explore our services or get in touch.',
+      'Return to the Ologs Technologies Limited home page to explore our services or get in touch.',
     path: '/404.html',
     noindex: true,
   },
@@ -85,7 +85,7 @@ export function applySeoMetaToHtml(template: string, route: AppRoute, siteOrigin
     <meta property="og:image" content="${escapeHtmlAttr(ogImageUrl)}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ologix Technologies Limited: Technology your business can rely on" />
+    <meta property="og:image:alt" content="Ologs Technologies Limited: Technology your business can rely on" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtmlAttr(meta.ogTitle)}" />
     <meta name="twitter:description" content="${escapeHtmlAttr(meta.ogDescription)}" />

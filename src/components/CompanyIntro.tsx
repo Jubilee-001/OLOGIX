@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight } from './Icons';
-import { OlogixMark } from './OlogixLogo';
+import { OlogsMark } from './OlogsLogo';
 import { Reveal, useRevealOnce } from './Reveal';
 import { scrollToHash } from '../utils/scroll';
 
@@ -46,6 +46,8 @@ export const CompanyIntro: React.FC = () => {
         }}
       >
         <svg
+          width="220"
+          height="760"
           viewBox="0 0 220 760"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -120,10 +122,10 @@ export const CompanyIntro: React.FC = () => {
             </h2>
 
             <div className="mt-8 pt-6 border-t border-[var(--color-line)] flex items-center gap-4">
-              <OlogixMark className="h-12 w-12 sm:h-14 sm:w-14 shrink-0" theme="dark" />
+              <OlogsMark className="h-12 w-12 sm:h-14 sm:w-14 shrink-0" theme="dark" />
               <div className="text-[14px] leading-[1.6] text-[var(--color-body)] min-w-0">
                 <strong className="font-semibold text-[var(--color-navy)] block text-[15px]">
-                  Ologix Technologies Limited
+                  Ologs Technologies Limited
                 </strong>
                 Registered enterprise systems engineering &amp; IT integration practice serving growing organizations.
               </div>
@@ -137,7 +139,7 @@ export const CompanyIntro: React.FC = () => {
                 Modern businesses lose momentum when cabling contractors, hardware vendors, software developers, and support desks operate in disconnected silos. Faults linger longer, upgrades stall, and accountability disappears between handoffs.
               </p>
               <p className="max-w-[62ch]">
-                Ologix bridges those disciplines under a single structured engineering standard. From the physical fiber backbone beneath your floors to the web applications your teams rely on each morning, we design, deploy, and steward cohesive technology foundations built for clarity and longevity.
+                Ologs bridges those disciplines under a single structured engineering standard. From the physical fiber backbone beneath your floors to the web applications your teams rely on each morning, we design, deploy, and steward cohesive technology foundations built for clarity and longevity.
               </p>
             </div>
 
@@ -172,7 +174,7 @@ export const CompanyIntro: React.FC = () => {
               data-visible={pillarsVisible ? 'true' : 'false'}
               data-instant={pillarsInstant ? 'true' : undefined}
               style={{ transitionDelay: pillarsInstant ? '0ms' : `${pillar.delayMs}ms` }}
-              className="ologix-layer-reveal relative grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-7 lg:py-9 items-baseline min-w-0"
+              className="ologs-layer-reveal relative grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-7 lg:py-9 items-baseline min-w-0"
             >
               <span
                 className="hidden sm:block absolute -top-px left-0 h-[2px] w-10 bg-[var(--color-blue)]"

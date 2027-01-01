@@ -137,6 +137,8 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
       >
         {/* Desktop / tablet: two thin blue lines entering from the right edge with 45-degree bends and round nodes */}
         <svg
+          width="520"
+          height="280"
           aria-hidden="true"
           viewBox="0 0 520 280"
           fill="none"
@@ -154,7 +156,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
             <path
               d="M520 68 H300 L228 140 H112"
               pathLength={100}
-              className="ologix-insights-circuit-line"
+              className="ologs-insights-circuit-line"
             />
             <circle cx="228" cy="140" r="3.5" fill="#EAF3FD" strokeOpacity="0.48" />
             <circle cx="107.5" cy="140" r="4.5" fill="#EAF3FD" strokeOpacity="0.52" />
@@ -162,7 +164,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
             <path
               d="M520 184 H352 L288 248 H184"
               pathLength={100}
-              className="ologix-insights-circuit-line"
+              className="ologs-insights-circuit-line"
             />
             <circle cx="352" cy="184" r="3.5" fill="#EAF3FD" strokeOpacity="0.48" />
             <circle cx="179.5" cy="248" r="4.5" fill="#EAF3FD" strokeOpacity="0.52" />
@@ -171,6 +173,8 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
 
         {/* Mobile: one short line in the bottom right corner, below the paragraph */}
         <svg
+          width="180"
+          height="28"
           aria-hidden="true"
           viewBox="0 0 180 28"
           fill="none"
@@ -187,7 +191,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
             <path
               d="M180 8 H96 L80 24 H24"
               pathLength={100}
-              className="ologix-insights-circuit-line"
+              className="ologs-insights-circuit-line"
             />
             <circle cx="96" cy="8" r="3" fill="#EAF3FD" strokeOpacity="0.48" />
             <circle cx="20" cy="24" r="3.5" fill="#EAF3FD" strokeOpacity="0.52" />
@@ -212,7 +216,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
       {/* Below 1100px: simple non-sticky vertical list headed "In this page" */}
       <nav
         aria-label="In this page"
-        className="ologix-insights-strip bg-[var(--color-white)] border-b border-[var(--color-line)]"
+        className="ologs-insights-strip bg-[var(--color-white)] border-b border-[var(--color-line)]"
       >
         <div className="mx-auto max-w-[1280px] px-5 md:px-6 pt-6 pb-2">
           <p className="text-[13px] font-semibold tracking-[0.11em] uppercase text-[var(--color-body)]">
@@ -242,8 +246,8 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
       {/* 2. White body: sticky left list (>= 1100px) + articles column (max 680px, 18px / 1.75) */}
       <section className="bg-[var(--color-white)] border-b border-[var(--color-line)]">
         <div className="mx-auto max-w-[1280px] px-5 md:px-6 lg:px-10 pt-[48px] pb-[56px] min-[1100px]:py-28">
-          <div className="ologix-insights-layout">
-            <aside className="ologix-insights-sidebar">
+          <div className="ologs-insights-layout">
+            <aside className="ologs-insights-sidebar">
               <nav aria-label="Briefs index">
                 <ul className="border-l border-[var(--color-line)]">
                   {INSIGHTS.map((item) => {
@@ -297,7 +301,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
 
                   <article
                     id={article.slug}
-                    className="ologix-insights-article min-w-0"
+                    className="ologs-insights-article min-w-0"
                   >
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] font-medium text-[var(--color-body)]">
                       <span
@@ -358,6 +362,8 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
                         className="inline-flex min-h-[44px] items-center gap-1.5 text-[14px] font-semibold text-[var(--color-blue)] hover:text-[var(--color-navy)] transition-colors rounded-[8px]"
                       >
                         <svg
+                          width="14"
+                          height="14"
                           viewBox="0 0 16 16"
                           fill="none"
                           xmlns="http://www.w3.org/2000/svg"
@@ -398,7 +404,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
                 Ready for technology you can rely on?
               </h2>
               <p className="mt-4 text-[16px] md:text-[17px] leading-[1.65] tracking-[0.002em] text-[var(--color-body)] max-w-[60ch]">
-                Ask for a technical review with Ologix Technologies Limited. Our team will look at your current setup, spot the biggest issues and outline practical next steps, with no obligation.
+                Ask for a technical review with Ologs Technologies Limited. Our team will look at your current setup, spot the biggest issues and outline practical next steps, with no obligation.
               </p>
             </div>
 
@@ -406,10 +412,10 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
               <button
                 type="button"
                 onClick={() => onRequestAssessment('general-assessment')}
-                className="ologix-btn ologix-btn-primary w-full sm:w-auto"
+                className="ologs-btn ologs-btn-primary w-full sm:w-auto"
               >
                 <span>Get an assessment</span>
-                <ArrowRight className="ologix-btn-arrow" aria-hidden="true" />
+                <ArrowRight className="ologs-btn-arrow" aria-hidden="true" />
               </button>
             </div>
           </div>

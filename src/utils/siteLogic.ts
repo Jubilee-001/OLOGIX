@@ -240,9 +240,23 @@ export type NavSectionId =
   | 'home'
   | 'services'
   | 'industries'
-  | 'why-ologix'
+  | 'why-ologs'
   | 'insights'
   | 'contact';
+
+export const NAV_SECTION_ORDER: readonly NavSectionId[] = [
+  'home',
+  'services',
+  'industries',
+  'why-ologs',
+  'insights',
+  'contact',
+];
+
+export interface ActiveNavSectionPosition {
+  id: NavSectionId;
+  top: number;
+}
 
 export const PAGE_SECTION_TO_NAV: Record<string, NavSectionId> = {
   home: 'home',
@@ -250,11 +264,26 @@ export const PAGE_SECTION_TO_NAV: Record<string, NavSectionId> = {
   services: 'services',
   industries: 'industries',
   methodology: 'industries',
-  'why-ologix': 'why-ologix',
-  leadership: 'why-ologix',
+  'why-ologs': 'why-ologs',
+  leadership: 'why-ologs',
   insights: 'insights',
   contact: 'contact',
 };
+
+export function resolveActiveNavSectionAtPosition(
+  positions: readonly ActiveNavSectionPosition[],
+  stickyHeaderBottom: number,
+  atPageBottom = false
+): NavSectionId {
+  if (atPageBottom) return 'contact';
+
+  let activeSection: NavSectionId = 'home';
+  for (const { id, top } of [...positions].sort((a, b) => a.top - b.top)) {
+    if (top > stickyHeaderBottom) break;
+    activeSection = id;
+  }
+  return activeSection;
+}
 
 /**
  * Maps any page section ID to its matching navigation item.

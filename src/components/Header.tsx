@@ -9,10 +9,21 @@ import {
   Phone,
   ShieldCheck,
 } from './Icons';
-import { OlogixLogo } from './OlogixLogo';
+import { OlogsLogo } from './OlogsLogo';
 import { COMPANY_CONTACT, SERVICE_PILLARS, type ServiceId } from '../data/siteData';
-import { resolveActiveNavSection, type AppRoute } from '../utils/siteLogic';
-import { scrollToHash, scrollToTop } from '../utils/scroll';
+import {
+  NAV_SECTION_ORDER,
+  PAGE_SECTION_TO_NAV,
+  resolveActiveNavSectionAtPosition,
+  type AppRoute,
+  type NavSectionId,
+} from '../utils/siteLogic';
+import {
+  SCROLL_TO_ELEMENT_EVENT,
+  scrollToHash,
+  scrollToTop,
+  type ScrollToElementEventDetail,
+} from '../utils/scroll';
 
 interface HeaderProps {
   onRequestAssessment: (service?: ServiceId | 'general-assessment') => void;
@@ -23,7 +34,7 @@ interface HeaderProps {
 
 const NAV_LINKS_AFTER_SERVICES = [
   { label: 'Industries', href: '#industries' },
-  { label: 'Why Ologix', href: '#why-ologix' },
+  { label: 'Why Ologs', href: '#why-ologs' },
   { label: 'Insights', href: '#insights' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -61,7 +72,7 @@ export const Header: React.FC<HeaderProps> = ({
   const [mobileVisible, setMobileVisible] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>('home');
+  const [activeSection, setActiveSection] = useState<NavSectionId>('home');
 
   const headerRef = useRef<HTMLElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -80,7 +91,9 @@ export const Header: React.FC<HeaderProps> = ({
   const backdropSwipedRef = useRef<boolean>(false);
   const mobileOpenRef = useRef<boolean>(false);
   const savedScrollYRef = useRef<number>(0);
+  const savedScrollHeightRef = useRef<number>(0);
   const scrollLockedRef = useRef<boolean>(false);
+  const pendingNavSectionRef = useRef<{ sectionId: NavSectionId; targetY: number } | null>(null);
   const savedBodyStylesRef = useRef<{
     position: string;
     top: string;
@@ -125,7 +138,7 @@ export const Header: React.FC<HeaderProps> = ({
       window.history.back();
     } else if (mode === 'replace') {
       const nextState = { ...(window.history.state || {}) };
-      delete nextState.ologixMobileMenu;
+      delete nextState.ologsMobileMenu;
       window.history.replaceState(nextState, '', window.location.href);
     }
   }, []);
@@ -137,6 +150,7 @@ export const Header: React.FC<HeaderProps> = ({
     const body = document.body;
     const scrollY = window.scrollY || window.pageYOffset || 0;
     savedScrollYRef.current = scrollY;
+    savedScrollHeightRef.current = document.documentElement.scrollHeight;
     savedBodyStylesRef.current = {
       position: body.style.position,
       top: body.style.top,
@@ -201,7 +215,7 @@ export const Header: React.FC<HeaderProps> = ({
         window.history.state && typeof window.history.state === 'object'
           ? window.history.state
           : {};
-      window.history.pushState({ ...currentState, ologixMobileMenu: true }, '', window.location.href);
+      window.history.pushState({ ...currentState, ologsMobileMenu: true }, '', window.location.href);
       pushedMenuHistoryRef.current = true;
     }
   }, [lockPageScroll]);
@@ -334,90 +348,127 @@ export const Header: React.FC<HeaderProps> = ({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Highlight active section in navigation via IntersectionObserver (zero scroll layout reads)
+  // Keep the active item tied to the last menu section whose top crossed the sticky header.
   useEffect(() => {
-    if (!isHomePage || typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
+    if (!isHomePage || typeof window === 'undefined') {
+      pendingNavSectionRef.current = null;
       return;
     }
 
-    const sectionIds = [
-      'home',
-      'problems',
-      'services',
-      'industries',
-      'methodology',
-      'why-ologix',
-      'leadership',
-      'insights',
-      'contact',
-    ];
-    const sectionEls = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    if (mobileOpen) pendingNavSectionRef.current = null;
 
-    if (sectionEls.length === 0) return;
+    let updateFrame: number | null = null;
+    let settleTimer: number | null = null;
+    let disposed = false;
 
-    const visibleRatios = new Map<string, number>();
+    const clearSettleTimer = () => {
+      if (settleTimer === null) return;
+      window.clearTimeout(settleTimer);
+      settleTimer = null;
+    };
 
     const updateActive = () => {
-      if (scrollLockedRef.current) return;
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) {
-        setActiveSection('contact');
-        return;
-      }
+      updateFrame = null;
+      if (disposed) return;
 
-      let bestId = '';
-      let bestRatio = 0;
-      for (const id of sectionIds) {
-        const ratio = visibleRatios.get(id) ?? 0;
-        if (ratio > bestRatio) {
-          bestRatio = ratio;
-          bestId = id;
+      const isScrollLocked = scrollLockedRef.current;
+      const scrollY = isScrollLocked ? savedScrollYRef.current : window.scrollY;
+      const pageHeight = isScrollLocked
+        ? savedScrollHeightRef.current || document.documentElement.scrollHeight
+        : document.documentElement.scrollHeight;
+      const pending = pendingNavSectionRef.current;
+
+      if (pending) {
+        if (!isScrollLocked && Math.abs(scrollY - pending.targetY) <= 4) {
+          pendingNavSectionRef.current = null;
+          clearSettleTimer();
+        } else {
+          setActiveSection(pending.sectionId);
+          return;
         }
       }
-      if (bestId) {
-        setActiveSection(resolveActiveNavSection(bestId));
-      }
+
+      const atPageBottom = scrollY + window.innerHeight >= pageHeight - 8;
+      const sectionPositions = NAV_SECTION_ORDER.flatMap((id) => {
+        const section = document.getElementById(id);
+        return section ? [{ id, top: section.getBoundingClientRect().top }] : [];
+      });
+      const stickyHeaderBottom =
+        headerRef.current?.getBoundingClientRect().bottom ??
+        (window.innerWidth >= 768 ? 80 : 60);
+
+      setActiveSection(
+        resolveActiveNavSectionAtPosition(sectionPositions, stickyHeaderBottom + 1, atPageBottom)
+      );
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const id = entry.target.getAttribute('id');
-          if (!id) continue;
-          visibleRatios.set(id, entry.isIntersecting ? entry.intersectionRatio : 0);
-        }
-        updateActive();
-      },
-      {
-        rootMargin: '-80px 0px -50% 0px',
-        threshold: [0, 0.1, 0.25, 0.5, 0.75],
-      }
-    );
-
-    sectionEls.forEach((el) => observer.observe(el));
-
-    // Sync active highlight immediately when arriving via hash navigation (e.g. from /insights)
-    const initialHashId = window.location.hash.replace(/^#/, '');
-    if (initialHashId) {
-      const mapped = initialHashId.startsWith('service-')
-        ? 'services'
-        : resolveActiveNavSection(initialHashId);
-      setActiveSection(mapped);
-    }
-
-    const handleBottomCheck = () => {
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) {
-        setActiveSection('contact');
-      }
+    const scheduleUpdate = () => {
+      if (updateFrame !== null) return;
+      updateFrame = window.requestAnimationFrame(updateActive);
     };
-    window.addEventListener('scroll', handleBottomCheck, { passive: true });
+
+    const handleScroll = () => {
+      if (pendingNavSectionRef.current && !scrollLockedRef.current) {
+        clearSettleTimer();
+        settleTimer = window.setTimeout(() => {
+          settleTimer = null;
+          if (scrollLockedRef.current) return;
+          pendingNavSectionRef.current = null;
+          scheduleUpdate();
+        }, 240);
+      }
+      scheduleUpdate();
+    };
+
+    const handleScrollIntent = (event: Event) => {
+      const target = (event as CustomEvent<ScrollToElementEventDetail>).detail?.target;
+      if (!target?.isConnected) return;
+
+      const targetSection = target.closest<HTMLElement>('section[id]');
+      const sectionId = targetSection ? PAGE_SECTION_TO_NAV[targetSection.id] : undefined;
+      if (!sectionId) return;
+
+      const scrollY = scrollLockedRef.current ? savedScrollYRef.current : window.scrollY;
+      const pageHeight = scrollLockedRef.current
+        ? savedScrollHeightRef.current || document.documentElement.scrollHeight
+        : document.documentElement.scrollHeight;
+      const scrollMarginTop = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      const targetY = Math.min(
+        Math.max(0, scrollY + target.getBoundingClientRect().top - scrollMarginTop),
+        Math.max(0, pageHeight - window.innerHeight)
+      );
+      pendingNavSectionRef.current = { sectionId, targetY };
+      setActiveSection(sectionId);
+      clearSettleTimer();
+    };
+
+    const handleResourceLoad = () => scheduleUpdate();
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    window.addEventListener('load', scheduleUpdate);
+    window.addEventListener('pageshow', scheduleUpdate);
+    window.addEventListener(SCROLL_TO_ELEMENT_EVENT, handleScrollIntent);
+    document.addEventListener('load', handleResourceLoad, true);
+    document.fonts?.ready.then(() => {
+      if (!disposed) scheduleUpdate();
+    });
+    window.visualViewport?.addEventListener('resize', scheduleUpdate);
+    scheduleUpdate();
 
     return () => {
-      observer.disconnect();
-      window.removeEventListener('scroll', handleBottomCheck);
+      disposed = true;
+      if (updateFrame !== null) window.cancelAnimationFrame(updateFrame);
+      clearSettleTimer();
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', scheduleUpdate);
+      window.removeEventListener('load', scheduleUpdate);
+      window.removeEventListener('pageshow', scheduleUpdate);
+      window.removeEventListener(SCROLL_TO_ELEMENT_EVENT, handleScrollIntent);
+      document.removeEventListener('load', handleResourceLoad, true);
+      window.visualViewport?.removeEventListener('resize', scheduleUpdate);
     };
-  }, [isHomePage]);
+  }, [isHomePage, mobileOpen]);
 
   // Escape, outside click for desktop dropdown, and keyboard focus trap inside header + mobile menu
   useEffect(() => {
@@ -503,7 +554,7 @@ export const Header: React.FC<HeaderProps> = ({
       return;
     }
     closeMobileMenu({ historyMode: 'back' });
-    scrollToHash(href);
+    window.requestAnimationFrame(() => scrollToHash(href));
   };
 
   const focusMenuItemAt = (index: number) => {
@@ -556,7 +607,7 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   const desktopNavLinkBase =
-    'relative inline-flex min-h-[44px] items-center px-2 text-[14px] xl:text-[15px] hover:text-[var(--color-navy)] transition-colors whitespace-nowrap shrink-0 rounded-[8px]';
+    'ologs-desktop-nav-hover relative inline-flex min-h-[44px] items-center px-2 text-[14px] xl:text-[15px] transition-colors whitespace-nowrap shrink-0 rounded-[8px]';
   const desktopNavActive =
     "text-[var(--color-navy)] font-semibold after:content-[''] after:absolute after:bottom-1.5 after:left-2 after:right-2 after:h-[2px] after:rounded-full after:bg-[var(--color-blue)]";
   const desktopNavIdle = 'text-[var(--color-body)] font-medium';
@@ -575,7 +626,7 @@ export const Header: React.FC<HeaderProps> = ({
         }`}
       >
       <div className="relative z-20 mx-auto flex h-full max-w-[1280px] items-center justify-between gap-8 bg-[var(--color-white)] px-5 md:px-6 lg:px-10">
-        {/* Zone 1: Left-aligned OLOGIX vector logo with >= 32px clear space after logo */}
+        {/* Zone 1: Left-aligned OLOGS vector logo with >= 32px clear space after logo */}
         <a
           href={getNavHref('#home')}
           onClick={(e) => {
@@ -586,9 +637,9 @@ export const Header: React.FC<HeaderProps> = ({
             handleDesktopNavClick(e, '#home');
           }}
           className="inline-flex min-h-[44px] items-center shrink-0 rounded-[8px]"
-          aria-label="Ologix Technologies Limited Home"
+          aria-label="Ologs Technologies Limited Home"
         >
-          <OlogixLogo variant="horizontal" theme="dark" />
+          <OlogsLogo variant="horizontal" theme="dark" />
         </a>
 
         {/* Zone 2: Desktop Navigation */}
@@ -599,9 +650,9 @@ export const Header: React.FC<HeaderProps> = ({
           <a
             href={getNavHref('#home')}
             onClick={(e) => handleDesktopNavClick(e, '#home')}
-            aria-current={isHomePage && activeSection === 'home' ? 'location' : undefined}
+            aria-current={isCurrentSection('home') ? 'location' : undefined}
             className={`${desktopNavLinkBase} ${
-              isHomePage && activeSection === 'home' ? desktopNavActive : desktopNavIdle
+              isCurrentSection('home') ? desktopNavActive : desktopNavIdle
             }`}
           >
             Home
@@ -628,6 +679,7 @@ export const Header: React.FC<HeaderProps> = ({
               aria-expanded={dropdownOpen}
               aria-haspopup="menu"
               aria-controls="desktop-services-menu"
+              aria-current={isCurrentSection('services') ? 'location' : undefined}
               onClick={() => {
                 if (hoverOpenedAtRef.current > 0 && Date.now() - hoverOpenedAtRef.current < 400) {
                   hoverOpenedAtRef.current = 0;
@@ -637,7 +689,7 @@ export const Header: React.FC<HeaderProps> = ({
               }}
               onKeyDown={handleServicesTriggerKeyDown}
               className={`${desktopNavLinkBase} gap-1.5 cursor-pointer ${
-                isHomePage && activeSection === 'services' ? desktopNavActive : desktopNavIdle
+                isCurrentSection('services') ? desktopNavActive : desktopNavIdle
               }`}
             >
               <span>Services</span>
@@ -654,7 +706,7 @@ export const Header: React.FC<HeaderProps> = ({
                 id="desktop-services-menu"
                 ref={dropdownMenuRef}
                 role="menu"
-                aria-label="Ologix core services"
+                aria-label="Ologs core services"
                 onKeyDown={handleDropdownKeyDown}
                 className="absolute left-1/2 top-full -translate-x-1/2 pt-2 w-[24rem]"
               >
@@ -673,7 +725,7 @@ export const Header: React.FC<HeaderProps> = ({
                         }
                         handleDesktopNavClick(e, `#service-${service.id}`);
                       }}
-                      className="w-full min-h-[44px] text-left rounded-[8px] px-4 py-2.5 flex items-start gap-3 hover:bg-[var(--color-pale)] focus-visible:bg-[var(--color-pale)] transition-colors"
+                      className="ologs-hover-pale-bg w-full min-h-[44px] text-left rounded-[8px] px-4 py-2.5 flex items-start gap-3 focus-visible:bg-[var(--color-pale)] transition-colors"
                     >
                       <div className="min-w-0">
                         <div className="text-[15px] font-semibold text-[var(--color-navy)] leading-snug">
@@ -693,7 +745,7 @@ export const Header: React.FC<HeaderProps> = ({
                         setDropdownOpen(false);
                         handleDesktopNavClick(e, '#services');
                       }}
-                      className="inline-flex min-h-[44px] w-full items-center justify-between px-2 text-[14px] font-semibold text-[var(--color-blue)] hover:text-[var(--color-navy)] hover:bg-[var(--color-pale)] transition-colors rounded-[8px]"
+                      className="ologs-hover-navy-text ologs-hover-pale-bg inline-flex min-h-[44px] w-full items-center justify-between px-2 text-[14px] font-semibold text-[var(--color-blue)] transition-colors rounded-[8px]"
                     >
                       <span>See all four services</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -726,10 +778,10 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={() => onRequestAssessment('general-assessment')}
-            className="ologix-btn ologix-btn-primary ologix-btn-header"
+            className="ologs-btn ologs-btn-primary ologs-btn-header"
           >
             <span>Get an assessment</span>
-            <ArrowRight className="ologix-btn-arrow" aria-hidden="true" />
+            <ArrowRight className="ologs-btn-arrow" aria-hidden="true" />
           </button>
         </div>
 
@@ -737,7 +789,7 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           ref={mobileMenuButtonRef}
           type="button"
-          className="lg:hidden relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] text-[var(--color-navy)] hover:bg-[var(--color-pale)] transition-colors cursor-pointer touch-manipulation"
+          className="ologs-hover-pale-bg lg:hidden relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] text-[var(--color-navy)] transition-colors cursor-pointer touch-manipulation"
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -842,6 +894,8 @@ export const Header: React.FC<HeaderProps> = ({
           >
             {/* Faint architectural circuit trace in top-right corner */}
             <svg
+              width="140"
+              height="120"
               viewBox="0 0 140 120"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -874,8 +928,8 @@ export const Header: React.FC<HeaderProps> = ({
                 <a
                   href={getNavHref('#home')}
                   onClick={(e) => handleMobileNav(e, '#home')}
-                  aria-current={isHomePage && activeSection === 'home' ? 'location' : undefined}
-                  className={`relative flex h-[52px] items-center font-display text-[20px] font-semibold leading-[1.25] tracking-[-0.015em] transition-colors hover:text-[var(--color-blue)] rounded-[8px] ${
+                  aria-current={isCurrentSection('home') ? 'location' : undefined}
+                  className={`ologs-mobile-nav-hover relative flex h-[52px] items-center font-display text-[20px] font-semibold leading-[1.25] tracking-[-0.015em] transition-colors rounded-[8px] ${
                     isCurrentSection('home')
                       ? 'text-[var(--color-blue)]'
                       : 'text-[var(--color-navy)]'
@@ -898,8 +952,9 @@ export const Header: React.FC<HeaderProps> = ({
                     type="button"
                     aria-expanded={mobileServicesOpen}
                     aria-controls="mobile-services-submenu"
+                    aria-current={isCurrentSection('services') ? 'location' : undefined}
                     onClick={() => setMobileServicesOpen((prev) => !prev)}
-                    className={`relative flex h-[52px] w-full items-center justify-between font-display text-[20px] font-semibold leading-[1.25] tracking-[-0.015em] transition-colors hover:text-[var(--color-blue)] cursor-pointer rounded-[8px] ${
+                    className={`ologs-mobile-nav-hover relative flex h-[52px] w-full items-center justify-between font-display text-[20px] font-semibold leading-[1.25] tracking-[-0.015em] transition-colors cursor-pointer rounded-[8px] ${
                       isCurrentSection('services')
                         ? 'text-[var(--color-blue)]'
                         : 'text-[var(--color-navy)]'
@@ -946,7 +1001,7 @@ export const Header: React.FC<HeaderProps> = ({
                               closeMobileMenu({ historyMode: 'replace' });
                               onNavigateHome?.(`#service-${service.id}`);
                             }}
-                            className="flex min-h-[76px] flex-col items-start justify-start gap-2 rounded-[12px] border border-[var(--color-line)] bg-[var(--color-white)] p-3 text-left transition-colors hover:border-[var(--color-blue)] active:bg-[var(--color-mist)]"
+                            className="ologs-hover-blue-border flex min-h-[76px] flex-col items-start justify-start gap-2 rounded-[12px] border border-[var(--color-line)] bg-[var(--color-white)] p-3 text-left transition-colors active:bg-[var(--color-mist)]"
                           >
                             <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[var(--color-pale)] text-[var(--color-blue)]">
                               <Icon className="h-4 w-4" aria-hidden="true" />
@@ -961,7 +1016,7 @@ export const Header: React.FC<HeaderProps> = ({
                   )}
                 </div>
 
-                {/* Industries, Why Ologix, Insights, Contact */}
+                {/* Industries, Why Ologs, Insights, Contact */}
                 {NAV_LINKS_AFTER_SERVICES.map((link) => {
                   const sectionId = link.href.slice(1);
                   const isCurrent = isCurrentSection(sectionId);
@@ -977,7 +1032,7 @@ export const Header: React.FC<HeaderProps> = ({
                           ? 'location'
                           : undefined
                       }
-                      className={`relative flex h-[52px] items-center font-display text-[20px] font-semibold leading-[1.25] tracking-[-0.015em] transition-colors hover:text-[var(--color-blue)] rounded-[8px] ${
+                      className={`ologs-mobile-nav-hover relative flex h-[52px] items-center font-display text-[20px] font-semibold leading-[1.25] tracking-[-0.015em] transition-colors rounded-[8px] ${
                         isCurrent
                           ? 'text-[var(--color-blue)]'
                           : 'text-[var(--color-navy)]'
@@ -1005,10 +1060,10 @@ export const Header: React.FC<HeaderProps> = ({
                     closeMobileMenu({ historyMode: isHomePage ? 'back' : 'replace' });
                     onRequestAssessment('general-assessment');
                   }}
-                  className="ologix-btn ologix-btn-primary w-full"
+                  className="ologs-btn ologs-btn-primary w-full"
                 >
                   <span>Get an assessment</span>
-                  <ArrowRight className="ologix-btn-arrow" aria-hidden="true" />
+                  <ArrowRight className="ologs-btn-arrow" aria-hidden="true" />
                 </button>
 
                 <div className="grid grid-cols-2 gap-2.5">
@@ -1016,7 +1071,7 @@ export const Header: React.FC<HeaderProps> = ({
                     href={toTelHref(COMPANY_CONTACT.phone)}
                     aria-label={`Call us at ${COMPANY_CONTACT.phone}`}
                     onClick={() => closeMobileMenu({ historyMode: 'back' })}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] border border-[var(--color-line)] bg-[var(--color-white)] px-3 text-[14px] font-semibold text-[var(--color-navy)] transition-colors hover:border-[var(--color-blue)] hover:text-[var(--color-blue)]"
+                    className="ologs-hover-blue-border ologs-hover-blue-text inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] border border-[var(--color-line)] bg-[var(--color-white)] px-3 text-[14px] font-semibold text-[var(--color-navy)] transition-colors"
                   >
                     <Phone className="h-4 w-4 shrink-0 text-[var(--color-blue)]" aria-hidden="true" />
                     <span>Call us</span>
@@ -1026,7 +1081,7 @@ export const Header: React.FC<HeaderProps> = ({
                     href={`mailto:${COMPANY_CONTACT.email}`}
                     aria-label={`Email us at ${COMPANY_CONTACT.email}`}
                     onClick={() => closeMobileMenu({ historyMode: 'back' })}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] border border-[var(--color-line)] bg-[var(--color-white)] px-3 text-[14px] font-semibold text-[var(--color-navy)] transition-colors hover:border-[var(--color-blue)] hover:text-[var(--color-blue)]"
+                    className="ologs-hover-blue-border ologs-hover-blue-text inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] border border-[var(--color-line)] bg-[var(--color-white)] px-3 text-[14px] font-semibold text-[var(--color-navy)] transition-colors"
                   >
                     <Mail className="h-4 w-4 shrink-0 text-[var(--color-blue)]" aria-hidden="true" />
                     <span>Email us</span>

@@ -1,6 +1,6 @@
 import React from 'react';
 
-interface OlogixMarkProps {
+interface OlogsMarkProps {
   className?: string;
   theme?: 'dark' | 'light';
 }
@@ -9,7 +9,7 @@ interface OlogixMarkProps {
  * Vector architectural emblem inspired by Concept 03.
  * Depicts layered infrastructure monoliths framed by a forward-facing engineering bracket.
  */
-export const OlogixMark: React.FC<OlogixMarkProps> = ({
+export const OlogsMark: React.FC<OlogsMarkProps> = ({
   className = 'h-10 w-10',
   theme = 'dark',
 }) => {
@@ -18,6 +18,8 @@ export const OlogixMark: React.FC<OlogixMarkProps> = ({
 
   return (
     <svg
+      width="40"
+      height="40"
       viewBox="0 0 120 120"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -69,13 +71,13 @@ export const OlogixMark: React.FC<OlogixMarkProps> = ({
   );
 };
 
-interface OlogixLogoProps {
+interface OlogsLogoProps {
   variant?: 'horizontal' | 'stacked';
   theme?: 'dark' | 'light';
   className?: string;
 }
 
-export const OlogixLogo: React.FC<OlogixLogoProps> = ({
+export const OlogsLogo: React.FC<OlogsLogoProps> = ({
   variant = 'horizontal',
   theme = 'dark',
   className = '',
@@ -86,11 +88,11 @@ export const OlogixLogo: React.FC<OlogixLogoProps> = ({
   if (variant === 'stacked') {
     return (
       <div className={`inline-flex flex-col items-center text-center select-none ${className}`}>
-        <OlogixMark className="h-16 w-16 mb-2" theme={theme} />
+        <OlogsMark className="h-16 w-16 mb-2" theme={theme} />
         <span
           className={`font-display text-3xl font-extrabold tracking-[0.06em] leading-none ${textColor}`}
         >
-          OLOGIX
+          OLOGS
         </span>
         <span
           className={`mt-1.5 text-[10.5px] font-semibold tracking-[0.2em] uppercase leading-none ${subTextColor}`}
@@ -103,12 +105,12 @@ export const OlogixLogo: React.FC<OlogixLogoProps> = ({
 
   return (
     <div className={`inline-flex items-center gap-2.5 sm:gap-3 select-none shrink-0 ${className}`}>
-      <OlogixMark className="h-8 w-8 sm:h-10 sm:w-10 shrink-0" theme={theme} />
+      <OlogsMark className="h-8 w-8 sm:h-10 sm:w-10 shrink-0" theme={theme} />
       <div className="flex flex-col justify-center leading-none">
         <span
           className={`font-display text-[20px] min-[380px]:text-[21px] sm:text-[24px] font-extrabold tracking-[0.07em] leading-none ${textColor}`}
         >
-          OLOGIX
+          OLOGS
         </span>
         <span
           className={`mt-[4px] text-[9.5px] sm:text-[10px] font-semibold tracking-[0.11em] sm:tracking-[0.13em] uppercase leading-none whitespace-nowrap ${subTextColor}`}

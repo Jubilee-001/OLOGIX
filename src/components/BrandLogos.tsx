@@ -8,6 +8,8 @@ export interface BrandLogoItem {
 
 export const CiscoLogo: React.FC<{ className?: string }> = ({ className = 'h-8 w-auto' }) => (
   <svg
+    width="71.27"
+    height="28"
     viewBox="0 0 112 44"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
@@ -43,6 +45,8 @@ export const CiscoLogo: React.FC<{ className?: string }> = ({ className = 'h-8 w
 
 export const DellLogo: React.FC<{ className?: string }> = ({ className = 'h-9 w-auto' }) => (
   <svg
+    width="36"
+    height="36"
     viewBox="0 0 48 48"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
@@ -66,6 +70,8 @@ export const DellLogo: React.FC<{ className?: string }> = ({ className = 'h-9 w-
 
 export const MicrosoftLogo: React.FC<{ className?: string }> = ({ className = 'h-7 w-auto' }) => (
   <svg
+    width="136.5"
+    height="28"
     viewBox="0 0 156 32"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
@@ -92,6 +98,8 @@ export const MicrosoftLogo: React.FC<{ className?: string }> = ({ className = 'h
 
 export const FortinetLogo: React.FC<{ className?: string }> = ({ className = 'h-6 w-auto' }) => (
   <svg
+    width="121.6"
+    height="24"
     viewBox="0 0 152 30"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
@@ -135,6 +143,8 @@ export const FortinetLogo: React.FC<{ className?: string }> = ({ className = 'h-
 
 export const HpLogo: React.FC<{ className?: string }> = ({ className = 'h-9 w-auto' }) => (
   <svg
+    width="36"
+    height="36"
     viewBox="0 0 44 44"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
@@ -160,6 +170,8 @@ export const HpLogo: React.FC<{ className?: string }> = ({ className = 'h-9 w-au
 
 export const AwsLogo: React.FC<{ className?: string }> = ({ className = 'h-8 w-auto' }) => (
   <svg
+    width="72.42"
+    height="32"
     viewBox="0 0 86 38"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
@@ -196,6 +208,8 @@ export const AwsLogo: React.FC<{ className?: string }> = ({ className = 'h-8 w-a
 
 export const UbiquitiLogo: React.FC<{ className?: string }> = ({ className = 'h-7 w-auto' }) => (
   <svg
+    width="126"
+    height="28"
     viewBox="0 0 144 32"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
@@ -225,6 +239,8 @@ export const UbiquitiLogo: React.FC<{ className?: string }> = ({ className = 'h-
 
 export const LenovoLogo: React.FC<{ className?: string }> = ({ className = 'h-7 w-auto' }) => (
   <svg
+    width="105"
+    height="28"
     viewBox="0 0 120 32"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"

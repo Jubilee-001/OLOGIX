@@ -221,17 +221,17 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   return (
     <section id="contact" className="relative overflow-hidden bg-[var(--color-white)]">
       <div className="mx-auto max-w-[1280px] px-5 md:px-6 lg:px-10 py-[56px] md:py-24 lg:py-[112px]">
-        <Reveal className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-14 items-start">
+        <Reveal sequence className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-14 items-start">
           {/* Left column: Final CTA invitation & direct contact details */}
           <div className="lg:col-span-5 min-w-0">
-            <p className="text-[13px] md:text-[14px] font-semibold tracking-[0.11em] text-[var(--color-blue)] uppercase">
+            <p data-reveal-step="label" className="text-[13px] md:text-[14px] font-semibold tracking-[0.11em] text-[var(--color-blue)] uppercase">
               Final Step
             </p>
-            <h2 className="mt-3 font-display text-[28px] md:text-[clamp(30px,3vw,44px)] font-bold leading-[1.14] tracking-[-0.02em] text-[var(--color-navy)]">
+            <h2 data-reveal-step="heading" className="mt-3 font-display text-[28px] md:text-[clamp(30px,3vw,44px)] font-bold leading-[1.14] tracking-[-0.02em] text-[var(--color-navy)]">
               Ready for technology you can rely on?
             </h2>
-            <p className="mt-4 sm:mt-6 text-[16px] md:text-[17px] leading-[1.65] tracking-[0.002em] text-[var(--color-body)] max-w-[60ch]">
-              Ask for a technical review with Ologix Technologies Limited. Our team will look at your current setup, spot the biggest issues and outline practical next steps, with no obligation.
+            <p data-reveal-step="text" className="mt-4 sm:mt-6 text-[16px] md:text-[17px] leading-[1.65] tracking-[0.002em] text-[var(--color-body)] max-w-[60ch]">
+              Ask for a technical review with Ologs Technologies Limited. Our team will look at your current setup, spot the biggest issues and outline practical next steps, with no obligation.
             </p>
 
             {/* Direct contact list separated by hairlines */}
@@ -285,7 +285,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           </div>
 
           {/* Right column: Clean assessment form card */}
-          <div className="lg:col-span-7 relative min-w-0" data-contact-card>
+          <div data-reveal-step="text" className="lg:col-span-7 relative min-w-0" data-contact-card>
             <LiquidGlass
               radius={12}
               bevelDepth={12}
@@ -344,7 +344,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="mt-6 ologix-btn ologix-btn-secondary w-full sm:w-auto"
+                    className="mt-6 ologs-btn ologs-btn-secondary w-full sm:w-auto"
                   >
                     <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>Send another request</span>
@@ -606,10 +606,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="ologix-btn ologix-btn-primary w-full sm:w-auto disabled:opacity-70"
+                      className="ologs-btn ologs-btn-primary w-full sm:w-auto disabled:opacity-70"
                     >
                       <span>{isSubmitting ? 'Sending...' : 'Get an assessment'}</span>
-                      <ArrowRight className="ologix-btn-arrow" aria-hidden="true" />
+                      <ArrowRight className="ologs-btn-arrow" aria-hidden="true" />
                     </button>
                     <p className="text-[14px] text-[var(--color-body)] text-center sm:text-left">
                       Replies sent within one business day.

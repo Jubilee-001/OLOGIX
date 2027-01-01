@@ -3,7 +3,7 @@ import { ArrowRight } from './Icons';
 import { INSIGHTS } from '../data/siteData';
 import { Reveal, useRevealOnce } from './Reveal';
 
-const SECONDARY_DELAYS = ['ologix-delay-100', 'ologix-delay-150', 'ologix-delay-200'];
+const SECONDARY_DELAYS = ['ologs-delay-100', 'ologs-delay-150', 'ologs-delay-200'];
 
 interface InsightsSectionProps {
   onOpenInsight: (slug: string) => void;
@@ -26,14 +26,14 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
   return (
     <section id="insights" className="bg-[var(--color-pale)] border-b border-[var(--color-line)]">
       <div className="mx-auto max-w-[1280px] px-5 md:px-6 lg:px-10 py-[56px] md:py-24 lg:py-[112px]">
-        <Reveal className="flex flex-col items-start mb-10 md:mb-12">
-          <p className="text-[13px] md:text-[14px] font-semibold tracking-[0.11em] text-[var(--color-blue)] uppercase">
+        <Reveal sequence className="flex flex-col items-start mb-10 md:mb-12">
+          <p data-reveal-step="label" className="text-[13px] md:text-[14px] font-semibold tracking-[0.11em] text-[var(--color-blue)] uppercase">
             Insights &amp; Briefs
           </p>
-          <h2 className="mt-3 font-display text-[28px] md:text-[clamp(30px,3vw,44px)] font-bold leading-[1.14] tracking-[-0.02em] text-[var(--color-navy)] max-w-2xl">
+          <h2 data-reveal-step="heading" className="mt-3 font-display text-[28px] md:text-[clamp(30px,3vw,44px)] font-bold leading-[1.14] tracking-[-0.02em] text-[var(--color-navy)] max-w-2xl">
             Practical advice for your IT.
           </h2>
-          <p className="mt-4 text-[16px] md:text-[17px] leading-[1.65] tracking-[0.002em] text-[var(--color-body)] max-w-[560px]">
+          <p data-reveal-step="text" className="mt-4 text-[16px] md:text-[17px] leading-[1.65] tracking-[0.002em] text-[var(--color-body)] max-w-[560px]">
             Helpful guides on building a reliable network, planning equipment and software purchases, and getting business applications ready for everyday use.
           </p>
         </Reveal>
@@ -47,7 +47,7 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
           <article
             data-visible={gridVisible ? 'true' : 'false'}
             data-instant={gridInstant ? 'true' : undefined}
-            className="group relative ologix-reveal ologix-reveal-card ologix-delay-50 hover:delay-0 lg:col-span-7 flex flex-col rounded-[12px] bg-[var(--color-white)] border border-[var(--color-line)] p-5 md:p-6 lg:p-8 transition-colors duration-200 hover:border-[var(--color-blue)] focus-within:border-[var(--color-blue)] cursor-pointer min-w-0"
+            className="group relative ologs-reveal ologs-reveal-card ologs-delay-50 hover:delay-0 lg:col-span-7 flex flex-col rounded-[12px] bg-[var(--color-white)] border border-[var(--color-line)] p-5 md:p-6 lg:p-8 transition-colors duration-200 hover:border-[var(--color-blue)] focus-within:border-[var(--color-blue)] cursor-pointer min-w-0"
           >
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] font-medium text-[var(--color-body)]">
               <span className="font-semibold text-[var(--color-blue)]">{featured.category}</span>
@@ -106,7 +106,7 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
                 key={article.id}
                 data-visible={gridVisible ? 'true' : 'false'}
                 data-instant={gridInstant ? 'true' : undefined}
-                className={`group relative ologix-reveal ${SECONDARY_DELAYS[idx] ?? 'ologix-delay-200'} py-6 sm:py-8 border-b border-[var(--color-line)] flex flex-col items-start cursor-pointer min-w-0`}
+                className={`group relative ologs-reveal ${SECONDARY_DELAYS[idx] ?? 'ologs-delay-200'} py-6 sm:py-8 border-b border-[var(--color-line)] flex flex-col items-start cursor-pointer min-w-0`}
               >
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] font-medium text-[var(--color-body)]">
                   <span className="font-semibold text-[var(--color-blue)]">{article.category}</span>

@@ -45,7 +45,7 @@ const DEFAULT_SECTION_IDS = [
   'services',
   'industries',
   'methodology',
-  'why-ologix',
+  'why-ologs',
   'leadership',
   'insights',
   'contact',
@@ -304,12 +304,6 @@ export const CircuitMarginRail: React.FC<CircuitMarginRailProps> = ({
 
     const measure = () => {
       if (cancelled) return;
-      if (!mqWide.matches) {
-        geometryRef.current = null;
-        setGeometry(null);
-        return;
-      }
-
       const mainEl = hostRef.current?.closest('main') as HTMLElement | null;
       if (!mainEl) return;
 
@@ -353,10 +347,10 @@ export const CircuitMarginRail: React.FC<CircuitMarginRailProps> = ({
       if (rawPoints.length < 2) return;
 
       const minContentLeft = Math.min(...rawPoints.map((p) => p.contentLeft));
-      const marginWidth = Math.max(36, Math.floor(minContentLeft));
+      const marginWidth = Math.max(20, Math.floor(minContentLeft));
       const xNode =
         marginWidth <= 48
-          ? Math.max(18, Math.floor(marginWidth - 18))
+          ? Math.max(10, Math.floor(marginWidth / 2))
           : Math.floor(marginWidth - 26);
 
       const maxBendSpace = Math.max(10, xNode - 10);
@@ -379,7 +373,7 @@ export const CircuitMarginRail: React.FC<CircuitMarginRailProps> = ({
       const contactCard = document.querySelector<HTMLElement>('[data-contact-card]');
       const contactNode = built.nodes.find((n) => n.id === 'contact');
 
-      if (contactSection && contactCard && contactNode) {
+      if (mqWide.matches && contactSection && contactCard && contactNode) {
         const cardRect = contactCard.getBoundingClientRect();
         const cardLeft = Math.round(cardRect.left - mainRect.left);
         const cardTop = Math.round(getOffsetTopRelativeTo(contactCard, mainEl));
@@ -468,7 +462,6 @@ export const CircuitMarginRail: React.FC<CircuitMarginRailProps> = ({
 
     const setupResizeObserver = () => {
       resizeObserver?.disconnect();
-      if (!mqWide.matches) return;
       const mainEl = hostRef.current?.closest('main') as HTMLElement | null;
       if (mainEl && typeof ResizeObserver !== 'undefined') {
         resizeObserver = new ResizeObserver(scheduleMeasure);
@@ -568,7 +561,7 @@ export const CircuitMarginRail: React.FC<CircuitMarginRailProps> = ({
       <div
         ref={hostRef}
         aria-hidden="true"
-        className="hidden xl:block pointer-events-none select-none absolute inset-y-0 left-0 z-10 overflow-hidden"
+        className="pointer-events-none select-none absolute inset-y-0 left-0 z-10 overflow-hidden"
         style={{ width: geometry ? `${geometry.width}px` : '40px' }}
       >
         {geometry && (
